@@ -8,7 +8,7 @@
   color-scheme: light dark;
 
   /* Typography */
-  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", Roboto, "Noto Sans KR", "Malgun Gothic", sans-serif;
   --font-mono: SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
 
   /* Colors - Light Theme */
@@ -85,6 +85,8 @@ body {
   color: var(--ink);
   background-color: var(--bg);
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 img, video { max-width: 100%; height: auto; display: block; }
@@ -1057,7 +1059,7 @@ p { margin-top: 0; margin-bottom: 1rem; }
 
 /* Readability pass */
 body { word-break: keep-all; overflow-wrap: break-word; }          /* Korean wraps between words, not inside them */
-.hero-ko { margin: -0.25rem 0 1rem; color: #94a3b8; font-size: 1.05rem; letter-spacing: 0.04em; }
+.hero-ko { margin: -0.25rem 0 1rem; color: #cbd5e1; font-weight: 500; font-size: 1.05rem; letter-spacing: 0.04em; }
 .news-type .badge { white-space: nowrap; }
 @media (max-width: 640px) { .news-list li { grid-template-columns: auto 1fr; } .news-list .news-text { grid-column: 1 / -1; } }
 .director-card { flex-direction: row; }
