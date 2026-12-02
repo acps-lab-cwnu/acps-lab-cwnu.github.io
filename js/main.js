@@ -35,17 +35,61 @@ function textList(title, items, id) {
 
 function renderData() {
   const P = window.PUBLICATIONS, J = P ? P.journal : [], PR = window.PROJECTS || [];
+  const N_DATA = window.NEWS || [];
   const counts = { journal: J.length, projects: PR.length, ongoing: PR.filter(isOngoing).length, completed: PR.filter(p => !isOngoing(p)).length, transfers: P ? P.transfers.length : 0, patents: P ? P.patents.length : 0,
     conferences: P ? P.conference_international.length + P.conference_domestic.length : 0,
-    'student-awards': (window.NEWS || []).filter(x => x.type === 'Student Award').length, pi: PR.filter(isPI).length,
-    scie: J.filter(p => p.index === 'SCIE').length, scopus: J.filter(p => p.index === 'Scopus').length, kci: J.filter(p => p.index === 'KCI').length };
+    'student-awards': N_DATA.filter(x => x.type === 'Student Award').length, pi: PR.filter(isPI).length,
+    scie: J.filter(p => p.index === 'SCIE').length, scopus: J.filter(p => p.index === 'Scopus').length, kci: J.filter(p => p.index === 'KCI').length,
+    'news-all': N_DATA.length, 'news-event': N_DATA.filter(x => x.type === 'Event').length,
+    'news-faculty': N_DATA.filter(x => x.type === 'Faculty Award').length, 'news-student': N_DATA.filter(x => x.type === 'Student Award').length };
   document.querySelectorAll('[data-count]').forEach(el => { el.textContent = counts[el.dataset.count] ?? ''; });
 
   const news = document.getElementById('news-list');
   if (news && window.NEWS) {
-    const n = +news.dataset.limit || window.NEWS.length;
     const badge = { 'Faculty Award': 'award', 'Student Award': 'patent', 'Event': 'scie' };
-    news.innerHTML = window.NEWS.slice(0, n).map(x => `<li class="searchable-item" data-category="${esc((x.type || '').split(' ')[0].toLowerCase())}"><span class="news-date">${esc(x.date)}</span> <span class="news-type">${x.type ? `<span class="badge badge-${badge[x.type] || 'scie'}">${esc(x.type)}</span>` : ''}</span><span class="news-text">${esc(x.text)}</span></li>`).join('');
+    const isExt = u => /^https?:\/\//i.test(u || '');
+    const linkAttrs = u => isExt(u) ? ' target="_blank" rel="noopener"' : '';
+    const catKey = x => esc((x.type || '').split(' ')[0].toLowerCase());
+    if (news.dataset.limit) {
+      const n = +news.dataset.limit;
+      news.innerHTML = window.NEWS.slice(0, n).map(x => {
+        const label = x.title || x.text || '';
+        const textHtml = x.url ? '<a href="' + esc(x.url) + '"' + linkAttrs(x.url) + '>' + esc(label) + '</a>' : esc(label);
+        const dateHtml = x.pinned ? '<span class="news-pin">NOW OPEN</span>' : esc(x.date);
+        const typeLabel = x.type === 'Event' ? 'Highlight' : x.type;
+        return '<li class="searchable-item" data-category="' + catKey(x) + '"><span class="news-date">' + dateHtml + '</span> <span class="news-type">' + (x.type ? '<span class="badge badge-' + (badge[x.type] || 'scie') + '">' + esc(typeLabel) + '</span>' : '') + '</span><span class="news-text">' + textHtml + '</span></li>';
+      }).join('');
+    } else {
+      const renderEntry = (x, pinned) => {
+        const cat = catKey(x);
+        if (x.title || x.summary || x.image) {
+          const typeLabel = x.type === 'Event' ? (pinned ? 'Recruiting' : 'Highlight') : x.type;
+          const badgeHtml = x.type ? '<span class="badge badge-' + (badge[x.type] || 'scie') + '">' + esc(typeLabel) + '</span>' : '';
+          const dateHtml = pinned ? '<span class="news-pin">NOW OPEN</span>' : '<time class="news-entry-date">' + esc(x.date) + '</time>';
+          const titleText = esc(x.title || x.text || '');
+          const titleHtml = x.url ? '<a href="' + esc(x.url) + '"' + linkAttrs(x.url) + '>' + titleText + '</a>' : titleText;
+          const thumbHtml = x.image ? '<a class="news-thumb" href="' + esc(x.image) + '" target="_blank" rel="noopener"><img src="' + esc(x.image) + '" alt="' + esc(x.imageAlt || x.title || '') + '" loading="lazy"></a>' : '';
+          const sumHtml = x.summary ? '<p class="news-entry-summary">' + esc(x.summary) + '</p>' : '';
+          const ctaHtml = x.url ? '<a class="news-cta" href="' + esc(x.url) + '"' + linkAttrs(x.url) + '>' + esc(x.linkLabel || 'Read more') + ' &rarr;</a>' : '';
+          return '<article class="news-entry' + (pinned ? ' news-entry--pinned' : '') + (x.image ? ' has-image' : '') + ' searchable-item" data-category="' + cat + '">' +
+            thumbHtml + '<div class="news-body"><div class="news-meta">' + dateHtml + badgeHtml + '</div>' +
+            '<h3 class="news-entry-title">' + titleHtml + '</h3>' + sumHtml + ctaHtml + '</div></article>';
+        }
+        return '<div class="news-compact-item searchable-item" data-category="' + cat + '"><span class="news-date">' + esc(x.date) + '</span>' +
+          '<span class="news-type">' + (x.type ? '<span class="badge badge-' + (badge[x.type] || 'scie') + '">' + esc(x.type) + '</span>' : '') + '</span>' +
+          '<span class="news-text">' + esc(x.text) + '</span></div>';
+      };
+      const pinned = window.NEWS.filter(x => x.pinned);
+      const rest = window.NEWS.filter(x => !x.pinned);
+      const getYear = x => (String(x.date || '').match(/\d{4}/) || ['Other'])[0];
+      const years = [...new Set(rest.map(getYear))];
+      const pinnedHtml = pinned.map(x => renderEntry(x, true)).join('');
+      const yearsHtml = years.map(y => {
+        const items = rest.filter(x => getYear(x) === y);
+        return '<div class="year-block"><h2 class="year-heading">' + esc(y) + ' (' + items.length + ')</h2>' + items.map(x => renderEntry(x, false)).join('') + '</div>';
+      }).join('');
+      news.innerHTML = pinnedHtml + yearsHtml;
+    }
   }
 
   // Research page: papers and projects per thrust tag
@@ -146,6 +190,55 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     navToggle.addEventListener('click', () => setNav(!siteNav.classList.contains('open')));
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && siteNav.classList.contains('open')) { setNav(false); navToggle.focus(); } });
+
+    // 2b. Manual Theme Switcher (System / Light / Dark) + Brand Logo Sync
+    const brandLogos = [...document.querySelectorAll('.brand picture')].map(pic => ({
+      srcEl: pic.querySelector('source'),
+      imgEl: pic.querySelector('img'),
+      lightSrc: pic.querySelector('img') ? pic.querySelector('img').getAttribute('src') : '',
+      darkSrc: pic.querySelector('source') ? pic.querySelector('source').getAttribute('srcset') : ''
+    }));
+    const applyTheme = mode => {
+      if (mode === 'light' || mode === 'dark') {
+        document.documentElement.setAttribute('data-theme', mode);
+        try { localStorage.setItem('acps-theme', mode); } catch (e) {}
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+        try { localStorage.removeItem('acps-theme'); } catch (e) {}
+      }
+      brandLogos.forEach(b => {
+        if (!b.srcEl || !b.imgEl) return;
+        if (mode === 'dark') {
+          b.srcEl.setAttribute('media', 'all');
+          b.imgEl.setAttribute('src', b.darkSrc);
+        } else if (mode === 'light') {
+          b.srcEl.setAttribute('media', 'not all');
+          b.imgEl.setAttribute('src', b.lightSrc);
+        } else {
+          b.srcEl.setAttribute('media', '(prefers-color-scheme: dark)');
+          b.imgEl.setAttribute('src', b.lightSrc);
+        }
+        // Force immediate <picture> image refresh by nudging srcset on light mode or keeping src clean
+        if (mode === 'light') {
+          b.srcEl.setAttribute('srcset', b.lightSrc);
+        } else {
+          b.srcEl.setAttribute('srcset', b.darkSrc);
+        }
+      });
+    };
+    const themeSel = document.createElement('select');
+    themeSel.className = 'theme-select';
+    themeSel.setAttribute('aria-label', 'Color theme');
+    themeSel.innerHTML = '<option value="system">System theme</option><option value="light">Light theme</option><option value="dark">Dark theme</option>';
+    let savedTheme = 'system';
+    try {
+      const t = localStorage.getItem('acps-theme');
+      if (t === 'light' || t === 'dark') savedTheme = t;
+    } catch (e) {}
+    themeSel.value = savedTheme;
+    applyTheme(savedTheme);
+    themeSel.addEventListener('change', () => applyTheme(themeSel.value));
+    siteNav.appendChild(themeSel);
   }
 
   // 3. Floating Back to Top Button
@@ -259,8 +352,8 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   if (searchInput) searchInput.addEventListener('input', applyFilters);
 
-  // 7. Lightbox Modal for Research & Trajectory Figures
-  const figLinks = document.querySelectorAll('.rf figure a, .pc-fig a');
+  // 7. Lightbox Modal for Research, Trajectory & News Figures
+  const figLinks = document.querySelectorAll('.rf figure a, .pc-fig a, .news-thumb');
   if (figLinks.length > 0) {
     const lb = document.createElement('div');
     lb.className = 'lightbox-backdrop';

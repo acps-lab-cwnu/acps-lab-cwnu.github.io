@@ -25,7 +25,7 @@ images/            로고(logo-*.svg), 공유 이미지(og-image.png), 연구 �
 
 | 하고 싶은 것 | 파일 | 요령 |
 |---|---|---|
-| 수상·소식 | `data/news.js` | 맨 위에 한 줄 추가. `type`: Faculty Award / Student Award / Event |
+| 수상·소식 | `data/news.js` | 맨 위에 한 줄 추가. `type`: Faculty Award / Student Award / Event. 선택: `pinned`, `title`, `summary`, `image`, `url`, `linkLabel` |
 | 논문 | `data/publications.js` | `"journal": [` 바로 아래에 추가. `thrust` 필수, `"featured": true`면 Home 대표 논문 |
 | 학회·특허·기술이전 | `data/publications.js` | 해당 목록 맨 위에 `{"year": 2027, "text": "..."}` 또는 문자열 |
 | 연구과제 | `data/projects.js` | 맨 위에 추가. `end`(YYYY.MM)가 지나면 자동으로 완료. `thrust` 필수 |

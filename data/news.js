@@ -1,5 +1,57 @@
-// 소식: 교수·학생 수상 중심. 새 소식은 맨 위에 추가하세요. type은 "Faculty Award" / "Student Award" / "Event" 중 하나. 첫 페이지에는 위에서부터 5개만 표시됩니다.
+// 소식: 교수·학생 수상 및 연구실 주요 소식. 새 소식은 맨 위에 추가하세요.
+// type은 "Faculty Award" / "Student Award" / "Event" 중 하나.
+// 선택 필드: pinned(true면 최상단 고정), title(제목), summary(요약), image(사진 경로), imageAlt(사진 설명), url(링크), linkLabel(링크 문구).
+// 첫 페이지에는 위에서부터 5개만 표시됩니다.
 window.NEWS = [
+  {
+    "date": "Now Open",
+    "type": "Event",
+    "pinned": true,
+    "title": "We are recruiting M.S./Ph.D. students and undergraduate researchers",
+    "summary": "ACPS Lab at the Department of Artificial Intelligence & Defense Engineering, Changwon National University is welcoming motivated graduate students and undergraduate research interns in structural integrity, underwater acoustics (TS & URN), and physics-informed AI & digital twins. Tuition support, monthly stipends, and conference travel are provided.",
+    "url": "contact.html",
+    "linkLabel": "Read the details"
+  },
+  {
+    "date": "2026",
+    "type": "Event",
+    "title": "Paper published in Applied Acoustics on air-bubble acoustic insertion loss",
+    "summary": "Our paper \"Acoustic insertion loss induced by air bubble caps beneath one-side fluid-loaded plate\" (Lee JY, Cho DS, Kim K*, Park SJ*) has been published in Applied Acoustics (SCIE), quantifying underwater noise attenuation by controlled air-bubble caps.",
+    "image": "images/research/nb-kv2-01.jpg",
+    "imageAlt": "Stiffened plate with air bubble caps in the water tank",
+    "url": "https://doi.org/10.1016/j.apacoust.2026.111485",
+    "linkLabel": "Read the paper"
+  },
+  {
+    "date": "2026",
+    "type": "Event",
+    "title": "Paper published in IJNAOE on neural-network design optimization of submarine domes",
+    "summary": "Our paper \"Design Optimization of Submarine Torispherical Domes using Data Information Integrated Neural Networks\" (Park SH, Park SJ*) has been published in the International Journal of Naval Architecture and Ocean Engineering (SCIE).",
+    "image": "images/research/t4-dome-buckling.jpg",
+    "imageAlt": "Submarine torispherical dome buckling and design optimization",
+    "url": "https://doi.org/10.1016/j.ijnaoe.2026.100780",
+    "linkLabel": "Read the paper"
+  },
+  {
+    "date": "2026",
+    "type": "Event",
+    "title": "Paper published in IJNAOE on OptiX GPU ray-shooting target strength analysis",
+    "summary": "Our collaborative paper \"Enhancement of the Computational Performance for Near- and Far-Field Target Strength Analysis Using OptiX-based Shooting and Bouncing Rays Method\" has been published in IJNAOE (SCIE).",
+    "image": "images/research/nb-kv2-hero.jpg",
+    "imageAlt": "Submarine target strength and underwater radiated noise visualization",
+    "url": "https://doi.org/10.1016/j.ijnaoe.2026.100778",
+    "linkLabel": "Read the paper"
+  },
+  {
+    "date": "2026.04",
+    "type": "Event",
+    "title": "ROK Navy research project launched on digital-twin architecture for unmanned naval systems",
+    "summary": "ACPS Lab joined a Republic of Korea Navy R&D project deriving design-stage requirements for remote control and condition-monitoring digital twins of unmanned naval systems (Apr – Dec 2026).",
+    "image": "images/research/nb-kv3-02.jpg",
+    "imageAlt": "Unmanned boat remote operation and Unity digital twin",
+    "url": "projects.html?thrust=ai-twin",
+    "linkLabel": "View AI & Digital Twin projects"
+  },
   {"date": "2025", "type": "Faculty Award", "text": "논문상 · 대한조선학회"},
   {"date": "2025", "type": "Student Award", "text": "자율운항보트 경진대회 지식재산창의설계상(지식재산처장상) · 대한조선학회"},
   {"date": "2025", "type": "Faculty Award", "text": "표창패 · 부산광역시 남구청장"},
