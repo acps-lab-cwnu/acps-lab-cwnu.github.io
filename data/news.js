@@ -13,36 +13,6 @@ window.NEWS = [
     "linkLabel": "Read the details"
   },
   {
-    "date": "2026",
-    "type": "Event",
-    "title": "Paper published in Applied Acoustics on air-bubble acoustic insertion loss",
-    "summary": "Our paper \"Acoustic insertion loss induced by air bubble caps beneath one-side fluid-loaded plate\" (Lee JY, Cho DS, Kim K*, Park SJ*) has been published in Applied Acoustics (SCIE), quantifying underwater noise attenuation by controlled air-bubble caps.",
-    "image": "images/research/nb-kv2-01.jpg",
-    "imageAlt": "Stiffened plate with air bubble caps in the water tank",
-    "url": "https://doi.org/10.1016/j.apacoust.2026.111485",
-    "linkLabel": "Read the paper"
-  },
-  {
-    "date": "2026",
-    "type": "Event",
-    "title": "Paper published in IJNAOE on neural-network design optimization of submarine domes",
-    "summary": "Our paper \"Design Optimization of Submarine Torispherical Domes using Data Information Integrated Neural Networks\" (Park SH, Park SJ*) has been published in the International Journal of Naval Architecture and Ocean Engineering (SCIE).",
-    "image": "images/research/t4-dome-buckling.jpg",
-    "imageAlt": "Submarine torispherical dome buckling and design optimization",
-    "url": "https://doi.org/10.1016/j.ijnaoe.2026.100780",
-    "linkLabel": "Read the paper"
-  },
-  {
-    "date": "2026",
-    "type": "Event",
-    "title": "Paper published in IJNAOE on OptiX GPU ray-shooting target strength analysis",
-    "summary": "Our collaborative paper \"Enhancement of the Computational Performance for Near- and Far-Field Target Strength Analysis Using OptiX-based Shooting and Bouncing Rays Method\" has been published in IJNAOE (SCIE).",
-    "image": "images/research/nb-kv2-hero.jpg",
-    "imageAlt": "Submarine target strength and underwater radiated noise visualization",
-    "url": "https://doi.org/10.1016/j.ijnaoe.2026.100778",
-    "linkLabel": "Read the paper"
-  },
-  {
     "date": "2026.04",
     "type": "Event",
     "title": "ROK Navy research project launched on digital-twin architecture for unmanned naval systems",

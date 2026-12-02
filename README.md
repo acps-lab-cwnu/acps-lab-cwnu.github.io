@@ -53,6 +53,6 @@ images/            로고(logo-*.svg), 공유 이미지(og-image.png), 연구 �
 ## 📬 Contact & Inquiries
 
 - **Email:** [parksj0314@tu.ac.kr](mailto:parksj0314@tu.ac.kr) / [parksj0314@gmail.com](mailto:parksj0314@gmail.com)
-- **Office:** Department of Artificial Intelligence & Defense Engineering, Changwon National University, 20 Changwondaehak-ro, Uichang-gu, Changwon-si, Gyeongsangnam-do 51140, Republic of Korea
+- **Office:** Department of Artificial Intelligence & Defense Engineering, Room 208, Building 4 (EoN Hall) (4호관(EoN관) 208호), Changwon National University, 20 Changwondaehak-ro, Uichang-gu, Changwon-si, Gyeongsangnam-do 51140, Republic of Korea
 
 &copy; 2026 Prof. Sung-Ju Park. All rights reserved.
