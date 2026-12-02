@@ -12,16 +12,6 @@ window.NEWS = [
     "url": "contact.html",
     "linkLabel": "Read the details"
   },
-  {
-    "date": "2026.04",
-    "type": "Event",
-    "title": "ROK Navy research project launched on digital-twin architecture for unmanned naval systems",
-    "summary": "ACPS Lab joined a Republic of Korea Navy R&D project deriving design-stage requirements for remote control and condition-monitoring digital twins of unmanned naval systems (Apr – Dec 2026).",
-    "image": "images/research/nb-kv3-02.jpg",
-    "imageAlt": "Unmanned boat remote operation and Unity digital twin",
-    "url": "projects.html?thrust=ai-twin",
-    "linkLabel": "View AI & Digital Twin projects"
-  },
   {"date": "2025", "type": "Faculty Award", "text": "논문상 · 대한조선학회"},
   {"date": "2025", "type": "Student Award", "text": "자율운항보트 경진대회 지식재산창의설계상(지식재산처장상) · 대한조선학회"},
   {"date": "2025", "type": "Faculty Award", "text": "표창패 · 부산광역시 남구청장"},
