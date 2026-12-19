@@ -1,6 +1,6 @@
 # Prof. Sung-Ju Park — Academic Portfolio & Lab Website
 
-Official GitHub Pages website for **Professor Sung-Ju Park (박성주 교수님)**, head of the **Applied Cyber-Physical Systems Laboratory (ACPS Lab / 응용 사이버물리시스템 연구실)** at the Department of Artificial Intelligence & Defense Engineering, Changwon National University.
+Official GitHub Pages website for **Professor Sung-Ju Park (박성주 교수님)**, head of the **Advanced Cyber-Physical Systems Laboratory (ACPS Lab / 차세대 사이버물리시스템 연구실)** at the Department of Artificial Intelligence & Defense Engineering, Changwon National University.
 
 - **Institution:** Department of Artificial Intelligence & Defense Engineering (인공지능디펜스공학과), Changwon National University (previously Tongmyong University)
 - **Site:** https://acps-lab-cwnu.github.io · **Repository:** https://github.com/acps-lab-cwnu/acps-lab-cwnu.github.io
