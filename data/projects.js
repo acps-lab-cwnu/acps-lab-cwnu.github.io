@@ -1,4 +1,4 @@
-// thrust: structures | acoustics | ai-twin ("" = none). 연구과제 목록. 새 과제는 맨 위에 추가. 진행중/완료는 end(YYYY.MM) 기준으로 자동 표시됩니다.
+// thrust: structures | acoustics | ai-twin ("" = none). 연구과제 목록. 새 과제는 맨 위에 추가. 진행중/완료는 end(YYYY.MM) 기준으로 자동 표시됩니다. end 전에 끝났으면 "done": true 추가.
 window.PROJECTS = [
   {
     "title": "메타 물질을 이용한 수중함의 음향 표적 강도 저감 기술개발",
@@ -14,6 +14,7 @@ window.PROJECTS = [
     "role": "참여연구원",
     "start": "2026.04",
     "end": "2026.12",
+    "done": true,
     "task": "자료 조사 및 요구 조건 도출",
     "sponsor": "대한민국 해군",
     "thrust": "ai-twin"
@@ -23,6 +24,7 @@ window.PROJECTS = [
     "role": "참여연구원",
     "start": "2026.03",
     "end": "2026.12",
+    "done": true,
     "task": "음향표적강도 해석기법 정립",
     "sponsor": "한화오션",
     "thrust": "acoustics"
@@ -32,6 +34,7 @@ window.PROJECTS = [
     "role": "참여연구원",
     "start": "2026.03",
     "end": "2026.12",
+    "done": true,
     "task": "잠수함 음향표적강도 해석 및 평가",
     "sponsor": "HD현대중공업",
     "thrust": "acoustics"

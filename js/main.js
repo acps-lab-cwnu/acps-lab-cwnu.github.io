@@ -6,7 +6,7 @@
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const boldMe = a => esc(a).replace(/Park SJ/g, '<strong>Park SJ</strong>');
 const nowYM = (() => { const d = new Date(); return d.getFullYear() + '.' + String(d.getMonth() + 1).padStart(2, '0'); })();
-const isOngoing = p => p.end >= nowYM; // 'YYYY.MM' strings compare correctly
+const isOngoing = p => !p.done && p.end >= nowYM; // 'YYYY.MM' strings compare correctly; done: true = finished early
 const isPI = p => /책임자/.test(p.role || ''); // 연구책임자 + 위탁연구책임자
 const THRUSTS = { structures: 'Structural integrity', acoustics: 'Underwater acoustics and signature control', survivability: 'Underwater acoustics and signature control', 'ai-twin': 'Physics-informed AI and digital twins' };
 const thrustParam = (() => { const t = new URLSearchParams(location.search).get('thrust'); return THRUSTS[t] ? (t === 'survivability' ? 'acoustics' : t) : ''; })();

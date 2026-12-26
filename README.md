@@ -28,7 +28,7 @@ images/            로고(logo-*.svg), 공유 이미지(og-image.png), 연구 �
 | 수상·소식 | `data/news.js` | 맨 위에 한 줄 추가. `type`: Faculty Award / Student Award / Event. 선택: `pinned`, `title`, `summary`, `image`, `url`, `linkLabel` |
 | 논문 | `data/publications.js` | `"journal": [` 바로 아래에 추가. `thrust` 필수, `"featured": true`면 Home 대표 논문 |
 | 학회·특허·기술이전 | `data/publications.js` | 해당 목록 맨 위에 `{"year": 2027, "text": "..."}` 또는 문자열 |
-| 연구과제 | `data/projects.js` | 맨 위에 추가. `end`(YYYY.MM)가 지나면 자동으로 완료. `thrust` 필수 |
+| 연구과제 | `data/projects.js` | 맨 위에 추가. `end`(YYYY.MM)가 지나면 자동으로 완료. 그 전에 완료로 바꾸려면 `"done": true` 추가. `thrust` 필수 |
 | 약력·학회 활동·연표 | `people.html` | HTML 직접 수정. 학회 활동은 Present → 진행 중 임기 → 종료 순 |
 | 연구 분야 설명·그림 | `research.html` | HTML 직접 수정 |
 | 소개 문구 | `index.html` | HTML 직접 수정 |
