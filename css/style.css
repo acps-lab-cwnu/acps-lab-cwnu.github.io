@@ -1150,6 +1150,8 @@ p { text-wrap: pretty; } /* no single word left on the last line */
 .rf-hero a { aspect-ratio: 3 / 2; }
 .rf-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.9rem 0.75rem; }
 .rf-item a { aspect-ratio: 4 / 3; }
+.rf-side { max-width: 27.5rem; margin-top: 0.5rem; } /* one photo under the section text */
+.rf-side .rf-item a { aspect-ratio: 16 / 9; }
 .rf figcaption { font-size: var(--fs-xs); line-height: 1.4; color: var(--ink-soft); }
 .rf figcaption b { display: block; font-weight: 600; color: var(--ink); }
 .rf-hero figcaption b { font-size: var(--fs-sm); }
