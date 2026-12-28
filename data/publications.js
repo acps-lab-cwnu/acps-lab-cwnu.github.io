@@ -507,7 +507,7 @@ window.PUBLICATIONS = {
     },
     {
       "year": 2025,
-      "text": "Lee H, Kim K, Jeong CL, Park SJ, Im SH. RCS Measurement Results of Panel-Type Radar Reflector. Proceedings of the 2025 Autumn Conference of the Korean Society of Ocean Engineers, Jeju, Korea, October 29–31, 2025."
+      "text": "Lee HS, Kim K, Jeong CL, Park SJ, Im SH. RCS Measurement Results of Panel-Type Radar Reflector. Proceedings of the 2025 Autumn Conference of the Korean Society of Ocean Engineers, Jeju, Korea, October 29–31, 2025."
     },
     {
       "year": 2025,
