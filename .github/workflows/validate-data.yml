@@ -1,8 +1,8 @@
 name: Validate data
-# data/*.js 문법 오류(쉼표 누락 등)가 있으면 실패하고 GitHub이 이메일로 알려줍니다.
+# 문법 오류, 날짜 순서, 빈칸, 쪽마다 다른 머리글과 바닥글이 있으면 실패하고 GitHub이 이메일로 알려줍니다.
 on:
   push:
-    paths: ['data/**']
+    paths: ['data/**', '*.html', 'css/**', 'js/**']
   workflow_dispatch:
 jobs:
   validate:
@@ -11,8 +11,37 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           node -e '
+            const fs = require("fs");
             global.window = {};
-            for (const f of require("fs").readdirSync("data")) require("./data/" + f);
-            const n = k => (Array.isArray(window[k]) ? window[k] : window[k].journal).length;
-            for (const k of ["PUBLICATIONS", "PROJECTS", "NEWS"]) console.log(k, n(k));
+            for (const f of fs.readdirSync("data")) require("./data/" + f);
+            const P = window.PROJECTS, J = window.PUBLICATIONS.journal, N = window.NEWS;
+            console.log("PROJECTS", P.length, "JOURNAL", J.length, "NEWS", N.length);
+            const bad = [], ym = /^\d{4}\.(0[1-9]|1[0-2])$/, thrusts = ["structures", "acoustics", "ai-twin", ""];
+            for (const p of P) {
+              if (!ym.test(p.start) || !ym.test(p.end)) bad.push("날짜 형식(YYYY.MM): " + p.title);
+              else if (p.start > p.end) bad.push("시작이 끝보다 늦음: " + p.title);
+              if (!thrusts.includes(p.thrust)) bad.push("thrust 값: " + p.title);
+              if (!p.title || !p.role || !p.sponsor) bad.push("과제 빈칸: " + p.title);
+            }
+            for (const p of J) if (!["SCIE", "Scopus", "KCI"].includes(p.index) || !p.authors || !p.title || !p.venue || !Number.isInteger(p.year) || !thrusts.includes(p.thrust)) bad.push("논문 칸: " + p.title);
+            for (const n of N) if (!["Faculty Award", "Student Award", "Event"].includes(n.type) || !(n.text || n.title)) bad.push("소식 칸: " + (n.text || n.title));
+            for (const p of J) if ((p.doi && !/^10[.]/.test(p.doi)) || (p.featured && !p.doi && !p.url)) bad.push("doi는 10.으로 시작, 대표 논문에는 doi나 url 필수: " + p.title);
+            for (const k of ["patents", "transfers", "books", "conference_international", "conference_domestic"]) {
+              const L = window.PUBLICATIONS[k];
+              if (!Array.isArray(L) || L.some(x => !(typeof x === "string" ? x : x.text))) bad.push("목록이 없거나 글이 빈 항목이 있음: " + k);
+            }
+            for (const n of N) if (n.image && !fs.existsSync(n.image)) bad.push("소식 그림 파일이 없음: " + n.image);
+            const seen = {}, norm = s => s.replace(/(href|src|srcset)="\//g, "$1=\"").replace(/\s+/g, " ");
+            for (const f of fs.readdirSync(".").filter(f => f.endsWith(".html"))) {
+              const s = fs.readFileSync(f, "utf8"), get = re => norm((s.match(re) || [""])[0]);
+              const part = {
+                "머리글": get(/<header class="site-head">[\s\S]*?<\/header>/),
+                "바닥글": get(/<footer class="site-foot">[\s\S]*?<\/footer>/),
+                "style.css?v=": get(/style\.css\?v=\w+/),
+                "main.js?v=": get(/main\.js\?v=\w+/)
+              };
+              for (const k in part) (seen[k] ??= new Set()).add(part[k]);
+            }
+            for (const k in seen) if (seen[k].size !== 1 || seen[k].has("")) bad.push("HTML 8개가 서로 다름: " + k);
+            if (bad.length) { console.error(bad.join("\n")); process.exit(1); }
           '
