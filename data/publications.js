@@ -2,6 +2,25 @@
 window.PUBLICATIONS = {
   "journal": [
     {
+      "year": 2027,
+      "authors": "Kim K, Park SJ*, Jeong CL, Park SH*",
+      "title": "Extending a Simplified Overpressure Formula with a Physics-Guided Neural Network for a Scaled Compressed-Water Launch Tube",
+      "venue": "Eng",
+      "index": "Scopus",
+      "doi": "10.3390/eng0004726927",
+      "url": "https://www.mdpi.com/2673-4117/8/1/11",
+      "thrust": "ai-twin"
+    },
+    {
+      "year": 2026,
+      "authors": "Seo JH*, Park SJ",
+      "title": "NARX-based nonlinear system identification of dynamic power-cable curvature for a floating offshore wind turbine",
+      "venue": "Ocean Engineering",
+      "index": "SCIE",
+      "doi": "10.1016/j.oceaneng.2026.129129",
+      "thrust": "ai-twin"
+    },
+    {
       "year": 2026,
       "authors": "Lee JY, Cho DS, Kim K*, Park SJ*",
       "title": "Acoustic insertion loss induced by air bubble caps beneath one-side fluid-loaded plate",
@@ -22,7 +41,7 @@ window.PUBLICATIONS = {
     },
     {
       "year": 2026,
-      "authors": "Kim J, Lee S, Cho DS, Park SJ, Kim K, Shin Y",
+      "authors": "Kim J, Lee S, Cho DS, Park SJ, Kim K*, Shin YH*",
       "title": "Enhancement of the Computational Performance for Near- and Far-Field Target Strength Analysis Using OptiX-based Shooting and Bouncing Rays Method",
       "venue": "International Journal of Naval Architecture and Ocean Engineering",
       "index": "SCIE",
@@ -31,7 +50,7 @@ window.PUBLICATIONS = {
     },
     {
       "year": 2026,
-      "authors": "Kwon DW, Park JH, Choi HJ, Cho DS, Shin YH, Park SJ*, Kim K*",
+      "authors": "Kwon DH, Park JH, Choi HJ, Cho DS, Shin YH, Park SJ*, Kim K*",
       "title": "Experimental Procedure for Target Strength Measurement in a Small Water Tank Using Cumulative Energy Method",
       "venue": "International Journal of Naval Architecture and Ocean Engineering",
       "index": "SCIE",
@@ -41,7 +60,7 @@ window.PUBLICATIONS = {
     {
       "year": 2026,
       "authors": "Park SH, Park SJ*",
-      "title": "Deep Neural Network-Based Optimal Design of Cylinder Structures Under Hydrostatic Pressure",
+      "title": "Deep-Neural-Network-Based Optimal Design of Cylinder Structures Under Hydrostatic Pressure",
       "venue": "Applied Sciences",
       "index": "SCIE",
       "doi": "10.3390/app16052229",
@@ -87,7 +106,7 @@ window.PUBLICATIONS = {
     },
     {
       "year": 2025,
-      "authors": "Kim J, Kim J, Lee JY, Cho DS, Park SJ, Song K, Shin YH*, Kim K",
+      "authors": "Kim J, Kim J, Lee JY, Cho DS, Park SJ, Song K*, Shin YH*, Kim K*",
       "title": "Simplified Target Strength Analysis Procedure of an Underwater Vehicle Considering Target Strength Absorbing Materials",
       "venue": "Journal of Marine Science and Engineering",
       "index": "SCIE",
@@ -96,7 +115,7 @@ window.PUBLICATIONS = {
     },
     {
       "year": 2024,
-      "authors": "Nam W, Chae W*, Park SJ",
+      "authors": "Nam W, Chae K*, Park SJ",
       "title": "Numerical study of strand wire geometry effect on mechanical behavior of dynamic submarine power cables",
       "venue": "Mechanics Based Design of Structures and Machines",
       "index": "SCIE",
@@ -151,7 +170,7 @@ window.PUBLICATIONS = {
     {
       "year": 2024,
       "authors": "Park SJ, Park B, Kim K*",
-      "title": "Study on ductile fracture behavior of hydrogen-charged API pipeline steel",
+      "title": "Study on Ductile Fracture behavior of Hydrogen-Charged API Pipeline Steel",
       "venue": "Mechanics Based Design of Structures and Machines",
       "index": "SCIE",
       "doi": "10.1080/15397734.2024.2310659",
@@ -177,7 +196,7 @@ window.PUBLICATIONS = {
     },
     {
       "year": 2024,
-      "authors": "Lee JY, Choi HJ, Kim K, Park SJ, Cho DS",
+      "authors": "Lee JY, Choi HJ, Kim K*, Park SJ, Cho DS",
       "title": "A Simple Tank Test for Inversion of Equivalent Acoustic Impedance of an Underwater Flat Plate",
       "venue": "Transactions of the Korean Society for Noise and Vibration Engineering",
       "index": "KCI",
@@ -186,7 +205,7 @@ window.PUBLICATIONS = {
     },
     {
       "year": 2024,
-      "authors": "Park SJ, Yoon ST, Kim EY, Jeong CH, Kim K*",
+      "authors": "Park SJ, Yoon ST, Kim EY, Jeong CL, Kim K*",
       "title": "Development of Estimation Program for Hit Distribution by Radar-homing Anti-ship Missile Considering Electromagnetic Wave Scatter Distribution of Naval Ship",
       "venue": "Journal of the Society of Naval Architects of Korea",
       "index": "KCI",
@@ -476,19 +495,27 @@ window.PUBLICATIONS = {
   "conference_domestic": [
     {
       "year": 2026,
+      "text": "Lee HS, Myeong SH, Kim K, Park SJ. Analysis of the Sim-to-Real Gap for a Mecanum-Wheel UGV Digital Twin and Physical Parameter Calibration Using Measured Data. Proceedings of the Annual Autumn Conference of the Society of Naval Architects of Korea, Changwon, Korea, November 5–6, 2026."
+    },
+    {
+      "year": 2026,
+      "text": "Jang HY, Kim K, Park SJ. Structural Response Analysis of the Beltline Region in an SMR Reactor Pressure Vessel under Variations in Internal Pressure and Wall Thickness. Proceedings of the Annual Autumn Conference of the Society of Naval Architects of Korea, Changwon, Korea, November 5–6, 2026."
+    },
+    {
+      "year": 2026,
       "text": "Kwon DH, Park JH, Cho DS, Kim K, Park SJ, Shin YH. Near-field Target Strength Measurement of a Plate Structure Using Cumulative Energy Method in Reverberant Water Tank. Proceedings of the 2026 Spring Conference of the Korean Society of Ocean Engineers, Jeju, Korea, May 27–29, 2026."
     },
     {
       "year": 2025,
-      "text": "Lee H, Kim K, Jeong CL, Park SJ, Im SH. RCS Measurement Results of Panel-Type Radar Reflector. Proceedings of the 2025 Joint Conference of the Korean Association of Ocean Science and Technology Societies, Busan, Korea, May 8–10, 2025."
+      "text": "Lee H, Kim K, Jeong CL, Park SJ, Im SH. RCS Measurement Results of Panel-Type Radar Reflector. Proceedings of the 2025 Autumn Conference of the Korean Society of Ocean Engineers, Jeju, Korea, October 29–31, 2025."
     },
     {
       "year": 2025,
-      "text": "Yu JH, Kim JH, Kim K, Park SJ, Jeong CL, Im SH. A Simplified Evaluation Method for the RCS Performance of Radar Reflectors for Small Leisure Vessels. Proceedings of the 2025 Joint Conference of the Korean Association of Ocean Science and Technology Societies, Jeju, Korea, October 29–31, 2025."
+      "text": "Yu JH, Kim JH, Kim K, Park SJ, Jeong CL, Im SH. A Simplified Evaluation Method for the RCS Performance of Radar Reflectors for Small Leisure Vessels. Proceedings of the 2025 Autumn Conference of the Korean Society of Ocean Engineers, Jeju, Korea, October 29–31, 2025."
     },
     {
       "year": 2025,
-      "text": "Seo JH, Park SJ, Kim SJ. Development of a Machine Learning Model for Real-Time Monitoring of FOWT Mooring Systems. Proceedings of the 2025 Joint Conference of the Korean Association of Ocean Science and Technology Societies, Jeju, Korea, October 29–31, 2025."
+      "text": "Seo JH, Park SJ, Kim SJ. Development of a Machine Learning Model for Real-Time Monitoring of FOWT Mooring Systems. Proceedings of the 2025 Joint Conference of the Korean Association of Ocean Science and Technology Societies, Busan, Korea, May 8–10, 2025."
     },
     {
       "year": 2025,
@@ -648,19 +675,19 @@ window.PUBLICATIONS = {
     }
   ],
   "books": [
-    "기계학습 기반 구조설계 기초실습, 2020.",
-    "RAPTOR를 이용한 코딩기초실습, 2021."
+    "RAPTOR를 이용한 코딩기초실습, 2021.",
+    "기계학습 기반 구조설계 기초실습, 2020."
   ],
   "patents": [
-    "동기 릴럭턴스 전동기의 회전자 설계 방법, 출원번호(10-2024-0102617), 출원일: 2024.08.01.",
+    "패널형 레이더 리플렉터 설계 방법, 출원번호(10-2025-0180888), 출원일: 2025.11.25.",
     "Unity-ROS 기반 원격 조종 무인보트의 디지털트윈 시스템, 출원번호(10-2024-0142619), 출원일: 2024.10.18.",
-    "패널형 레이더 리플렉터 설계 방법, 출원번호(10-2025-0180888), 출원일: 2025.11.25."
+    "동기 릴럭턴스 전동기의 회전자 설계 방법, 출원번호(10-2024-0102617), 출원일: 2024.08.01."
   ],
   "transfers": [
-    "IoT 센서 데이터 기반 토양 함수율 추정 시스템 및 방법 (10-2023-0149120호), 계약일: 2023.11.30., 기술도입자: (주)에스티에스엔지니어링",
-    "배관 보호 커버 (10-2022-0036513호), 계약일: 2022.11.28., 기술도입자: (주)에스티에스엔지니어링",
-    "접이식 배 (10-2024-0079490호), 계약일: 2024.09.23., 기술도입자: (주)에스티에스엔지니어링",
+    "디지털 트윈 기반의 자율운항보트의 실시간 모니터링 시스템 (10-2025-0207743호), 계약일: 2025.12.24., 기술도입자: (주)나루",
     "수중 환경 측정 위치 정확도 제고를 위한 시스템 (10-2024-0143689호), 계약일: 2024.10.21., 기술도입자: (주)씨네이브",
-    "디지털 트윈 기반의 자율운항보트의 실시간 모니터링 시스템 (10-2025-0207743호), 계약일: 2025.12.24., 기술도입자: (주)나루"
+    "접이식 배 (10-2024-0079490호), 계약일: 2024.09.23., 기술도입자: (주)에스티에스엔지니어링",
+    "IoT 센서 데이터 기반 토양 함수율 추정 시스템 및 방법 (10-2023-0149120호), 계약일: 2023.11.30., 기술도입자: (주)에스티에스엔지니어링",
+    "배관 보호 커버 (10-2022-0036513호), 계약일: 2022.11.28., 기술도입자: (주)에스티에스엔지니어링"
   ]
 };

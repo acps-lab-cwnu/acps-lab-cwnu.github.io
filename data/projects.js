@@ -1,6 +1,15 @@
 // thrust: structures | acoustics | ai-twin ("" = none). 연구과제 목록. 새 과제는 맨 위에 추가. 진행중/완료는 end(YYYY.MM) 기준으로 자동 표시됩니다. end 전에 끝났으면 "done": true 추가.
 window.PROJECTS = [
   {
+    "title": "비전-언어-행동(VLA) 모델과 물리 기반 신경망(PINN)을 활용한 무인선박의 다중모달 기반 이접안 자율제어에 관한 연구",
+    "role": "참여연구원",
+    "start": "2026.09",
+    "end": "2029.08",
+    "task": "인공 신경망 개발 및 검증",
+    "sponsor": "NRF",
+    "thrust": "ai-twin"
+  },
+  {
     "title": "메타 물질을 이용한 수중함의 음향 표적 강도 저감 기술개발",
     "role": "참여연구원",
     "start": "2025.06",
@@ -59,7 +68,7 @@ window.PROJECTS = [
   },
   {
     "title": "추진기 1종 구조안전성 해석 용역",
-    "role": "연구책임자",
+    "role": "참여연구원",
     "start": "2026.08",
     "end": "2026.09",
     "task": "추진기 구조 강도 해석",
@@ -119,6 +128,15 @@ window.PROJECTS = [
     "task": "스마트 e-모빌리티 현장 실증",
     "sponsor": "RIMS",
     "thrust": ""
+  },
+  {
+    "title": "친환경 전기추진 유람형 레저보트 IoT 플랫폼",
+    "role": "참여연구원",
+    "start": "2025.09",
+    "end": "2026.01",
+    "task": "IoT 기반 실시간 모니터링 시스템 구현",
+    "sponsor": "B.RISE",
+    "thrust": "ai-twin"
   },
   {
     "title": "고속 수중운동체 추진기 구조안전성 수치해석 연구",
@@ -339,7 +357,7 @@ window.PROJECTS = [
   {
     "title": "미래 선박수송을 위한 암모니아, 수소 연료추진 선박의 이중배관, 진공단열배관용 일체형 스마트 수소누출감지기 기술 연구개발",
     "role": "연구책임자",
-    "start": "2023.10",
+    "start": "2023.05",
     "end": "2023.09",
     "task": "데이터 처리",
     "sponsor": "BISTEP",
@@ -429,7 +447,7 @@ window.PROJECTS = [
   {
     "title": "LST-III 개념설계 RCS 저감 설계",
     "role": "참여연구원",
-    "start": "2023.12",
+    "start": "2021.12",
     "end": "2022.08",
     "task": "기술 조사",
     "sponsor": "HJ중공업/KIMM",

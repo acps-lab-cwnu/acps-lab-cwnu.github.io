@@ -3,17 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>News &amp; Awards — ACPS Lab | Changwon National University</title>
-  <meta name="description" content="News and updates from the Advanced Cyber-Physical Systems Laboratory (ACPS Lab), Changwon National University.">
+  <title>News &amp; Awards 소식과 수상 | ACPS Lab, Changwon National University</title>
+  <meta name="description" content="사이버물리시스템 연구실(ACPS Lab)의 소식과 교수, 학생 수상. News and awards from the Advanced Cyber-Physical Systems Laboratory (ACPS Lab), Changwon National University.">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript>
   <script>(function(){try{var t=localStorage.getItem('acps-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-  <link rel="stylesheet" href="css/style.css?v=20261203b">
+  <link rel="stylesheet" href="css/style.css?v=20261227a">
   <!-- Link previews (KakaoTalk, Slack, social media) -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ACPS Lab">
-  <meta property="og:title" content="News &amp; Awards — ACPS Lab | Changwon National University">
-  <meta property="og:description" content="News and updates from the Advanced Cyber-Physical Systems Laboratory (ACPS Lab), Changwon National University.">
+  <meta property="og:title" content="News &amp; Awards 소식과 수상 | ACPS Lab, Changwon National University">
+  <meta property="og:description" content="사이버물리시스템 연구실(ACPS Lab)의 소식과 교수, 학생 수상. News and awards from the Advanced Cyber-Physical Systems Laboratory (ACPS Lab), Changwon National University.">
   <meta property="og:url" content="https://acps-lab-cwnu.github.io/news.html">
   <link rel="canonical" href="https://acps-lab-cwnu.github.io/news.html">
   <meta property="og:image" content="https://acps-lab-cwnu.github.io/images/og-image.png?v=20261219a">
@@ -21,18 +22,20 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="ACPS Lab logo">
   <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ko_KR">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://acps-lab-cwnu.github.io/images/og-image.png?v=20261219a">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=20261203b">
   <link rel="icon" href="images/logo-icon.svg?v=20261219a" type="image/svg+xml">
 </head>
 <body data-page="news">
+  <a class="skip-link" href="#main">Skip to main content</a>
 
   <!-- Site Header & Nav -->
   <header class="site-head">
     <div class="site-head-inner">
       <a class="brand" href="index.html">
-        <picture><source srcset="images/logo-mark-dark.svg?v=20261219a" media="(prefers-color-scheme: dark)"><img class="brand-logo" src="images/logo-mark.svg?v=20261219a" alt="ACPS Lab" width="33" height="38"></picture>
+        <picture><source srcset="images/logo-mark-dark.svg?v=20261219a" media="(prefers-color-scheme: dark)"><img class="brand-logo" src="images/logo-mark.svg?v=20261219a" alt="" width="33" height="38"></picture>
         <span class="brand-text">Advanced Cyber-Physical Systems Lab</span><span class="brand-short">ACPS Lab</span>
       </a>
       <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">&#9776;</button>
@@ -48,30 +51,34 @@
     </div>
   </header>
 
+  <main id="main" tabindex="-1">
+
   <!-- Page Banner -->
-  <section style="background: var(--bg-soft); padding: 3rem 0; border-bottom: 1px solid var(--rule);">
+  <section class="page-head">
     <div class="wrap">
-      <span class="section-label">Updates</span>
       <h1>News &amp; Awards</h1>
-      <p style="color: var(--ink-soft); max-width: var(--measure); margin-bottom: 0;">Lab announcements and awards.</p>
+      <p class="lead">Lab announcements and awards.</p>
     </div>
   </section>
 
   <section class="section">
-    <div class="wrap" style="max-width: 960px;">
+    <div class="wrap">
       <div class="filter-bar">
         <button class="filter-btn active" data-filter="all">All (<span data-count="news-all"></span>)</button>
         <button class="filter-btn" data-filter="event">Announcements &amp; Events (<span data-count="news-event"></span>)</button>
         <button class="filter-btn" data-filter="faculty">Faculty Awards (<span data-count="news-faculty"></span>)</button>
         <button class="filter-btn" data-filter="student">Student Awards (<span data-count="news-student"></span>)</button>
         <div class="search-box">
-          <input type="search" class="search-input" placeholder="Search news &amp; awards..." aria-label="Search news and awards">
+          <input type="search" class="search-input" placeholder="Award, organizer or year" aria-label="Search news and awards">
         </div>
       </div>
+      <p class="result-line"><span id="result-count" role="status"></span> <button type="button" id="result-clear" hidden>Clear</button></p>
+      <noscript><p>This list needs JavaScript. Please turn it on, or <a href="contact.html">contact us</a> for the full record.</p></noscript>
       <div class="news-feed" id="news-list"></div>
-      <p class="no-results" hidden>No matching news or awards found.</p>
     </div>
   </section>
+
+  </main>
 
   <!-- Site Footer -->
   <footer class="site-foot">
@@ -80,7 +87,7 @@
         <div class="foot-brand">
           <p class="foot-title">Advanced Cyber-Physical Systems Laboratory (ACPS Lab)</p>
           <p>Department of Artificial Intelligence &amp; Defense Engineering &middot; Room 208, Building 4 (EoN Hall)<br>Changwon National University, 20 Changwondaehak-ro, Uichang-gu, Changwon 51140, Republic of Korea</p>
-          <p class="foot-contact"><a href="mailto:parksj0314@tu.ac.kr">parksj0314@tu.ac.kr</a> · <a href="contact.html">Contact &amp; location</a> · <a href="https://scholar.google.com/citations?user=t3eiesQAAAAJ&amp;hl=ko" target="_blank" rel="noopener">Google Scholar</a> · <a href="https://orcid.org/0000-0002-7129-8567" target="_blank" rel="noopener">ORCID</a></p>
+          <p class="foot-contact"><a href="mailto:parksj0314@tu.ac.kr">parksj0314@tu.ac.kr</a> · <a href="contact.html#contact">Contact &amp; location</a> · <a href="https://scholar.google.com/citations?user=t3eiesQAAAAJ" target="_blank" rel="noopener">Google Scholar</a> · <a href="https://orcid.org/0000-0002-7129-8567" target="_blank" rel="noopener">ORCID</a></p>
         </div>
         <div class="foot-links">
           <p class="foot-subtitle">Navigation</p>
@@ -96,12 +103,12 @@
         </div>
       </div>
       <div class="foot-copy">
-        &copy; 2026 Advanced Cyber-Physical Systems Laboratory (ACPS Lab) · Prof. Sung-Ju Park
+        &copy; Advanced Cyber-Physical Systems Laboratory (ACPS Lab) · Prof. Sung-Ju Park
       </div>
     </div>
   </footer>
 
-  <script src="data/news.js?v=20261203c"></script>
-  <script src="js/main.js?v=20261226a"></script>
+  <script src="data/news.js"></script>
+  <script src="js/main.js?v=20261227a"></script>
 </body>
 </html>

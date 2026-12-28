@@ -3,17 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Advanced Cyber-Physical Systems Laboratory (ACPS Lab) | Changwon National University</title>
-  <meta name="description" content="국립창원대학교 인공지능디펜스공학과 박성주 교수 연구실(ACPS Lab). Advanced Cyber-Physical Systems Laboratory led by Prof. Sung-Ju Park, Changwon National University. Applied research that couples physical testing, simulation and physics-informed AI into digital twins for marine and mechanical engineering systems.">
+  <title>ACPS Lab 사이버물리시스템 연구실 | Changwon National University</title>
+  <meta name="description" content="국립창원대학교 인공지능디펜스공학과 박성주 교수 사이버물리시스템 연구실(ACPS Lab). Advanced Cyber-Physical Systems Laboratory led by Prof. Sung-Ju Park, Changwon National University: physical testing, simulation and physics-informed AI coupled into digital twins for marine and mechanical systems.">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript>
   <script>(function(){try{var t=localStorage.getItem('acps-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-  <link rel="stylesheet" href="css/style.css?v=20261203b">
+  <link rel="stylesheet" href="css/style.css?v=20261227a">
   <!-- Link previews (KakaoTalk, Slack, social media) -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ACPS Lab">
   <meta property="og:title" content="ACPS Lab · 사이버물리시스템 연구실">
-  <meta property="og:description" content="국립창원대학교 인공지능디펜스공학과 박성주 교수 연구실 · Structural integrity, underwater acoustics, signature control, physics-informed AI and digital twins.">
+  <meta property="og:description" content="국립창원대학교 인공지능디펜스공학과 박성주 교수 사이버물리시스템 연구실(ACPS Lab). Advanced Cyber-Physical Systems Laboratory led by Prof. Sung-Ju Park, Changwon National University: physical testing, simulation and physics-informed AI coupled into digital twins for marine and mechanical systems.">
   <meta property="og:url" content="https://acps-lab-cwnu.github.io/">
   <link rel="canonical" href="https://acps-lab-cwnu.github.io/">
   <meta property="og:image" content="https://acps-lab-cwnu.github.io/images/og-image.png?v=20261219a">
@@ -21,6 +22,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="ACPS Lab logo">
   <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ko_KR">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://acps-lab-cwnu.github.io/images/og-image.png?v=20261219a">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=20261203b">
@@ -31,13 +33,17 @@
     "@graph": [
       {
         "@type": "ResearchOrganization",
+        "@id": "https://acps-lab-cwnu.github.io/#lab",
         "name": "Advanced Cyber-Physical Systems Laboratory",
         "alternateName": ["ACPS Lab", "사이버물리시스템 연구실"],
         "url": "https://acps-lab-cwnu.github.io",
+        "logo": "https://acps-lab-cwnu.github.io/images/apple-touch-icon.png",
+        "member": {"@id": "https://acps-lab-cwnu.github.io/people.html#park"},
         "email": "parksj0314@tu.ac.kr",
         "parentOrganization": {
           "@type": "CollegeOrUniversity",
           "name": "Changwon National University",
+          "alternateName": "국립창원대학교",
           "url": "https://www.changwon.ac.kr"
         },
         "address": {
@@ -60,17 +66,22 @@
       },
       {
         "@type": "Person",
+        "@id": "https://acps-lab-cwnu.github.io/people.html#park",
         "name": "Sung-Ju Park",
         "alternateName": ["박성주"],
+        "url": "https://acps-lab-cwnu.github.io/people.html",
+        "image": "https://acps-lab-cwnu.github.io/images/sungju-park.jpg",
+        "affiliation": {"@id": "https://acps-lab-cwnu.github.io/#lab"},
         "jobTitle": "Assistant Professor",
         "email": "parksj0314@tu.ac.kr",
         "sameAs": [
-          "https://scholar.google.com/citations?user=t3eiesQAAAAJ&hl=ko",
+          "https://scholar.google.com/citations?user=t3eiesQAAAAJ",
           "https://orcid.org/0000-0002-7129-8567"
         ],
         "worksFor": {
           "@type": "CollegeOrUniversity",
           "name": "Changwon National University",
+          "alternateName": "국립창원대학교",
           "url": "https://www.changwon.ac.kr"
         },
         "description": "Assistant Professor, Department of Artificial Intelligence & Defense Engineering, Changwon National University."
@@ -80,12 +91,13 @@
   </script>
 </head>
 <body data-page="home">
+  <a class="skip-link" href="#main">Skip to main content</a>
 
   <!-- Site Header & Nav -->
   <header class="site-head">
     <div class="site-head-inner">
       <a class="brand" href="index.html">
-        <picture><source srcset="images/logo-mark-dark.svg?v=20261219a" media="(prefers-color-scheme: dark)"><img class="brand-logo" src="images/logo-mark.svg?v=20261219a" alt="ACPS Lab" width="33" height="38"></picture>
+        <picture><source srcset="images/logo-mark-dark.svg?v=20261219a" media="(prefers-color-scheme: dark)"><img class="brand-logo" src="images/logo-mark.svg?v=20261219a" alt="" width="33" height="38"></picture>
         <span class="brand-text">Advanced Cyber-Physical Systems Lab</span><span class="brand-short">ACPS Lab</span>
       </a>
       <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">&#9776;</button>
@@ -101,33 +113,38 @@
     </div>
   </header>
 
+  <main id="main" tabindex="-1">
+
   <!-- Hero -->
   <section class="hero">
     <div class="wrap">
       <div class="hero-lab">
         <div>
-          <p class="hero-eyebrow">Department of Artificial Intelligence &amp; Defense Engineering &middot; Changwon National University</p>
+          <p class="hero-eyebrow">Department of Artificial Intelligence &amp; Defense Engineering&nbsp;&middot; Changwon National University</p>
           <h1>Advanced Cyber-Physical Systems Laboratory</h1>
           <p class="hero-ko" lang="ko">사이버물리시스템 연구실</p>
-          <p class="hero-lede">We turn cyber-physical research into engineering practice &mdash; coupling physical testing, simulation and AI into digital twins for marine and mechanical systems.</p>
+          <p class="hero-lede">We turn cyber-physical research into engineering practice, coupling physical testing, simulation and AI into digital twins for marine and mechanical systems.</p>
           <div class="hero-actions">
             <a href="research.html" class="btn btn-teal">Our research</a>
-            <a href="contact.html" class="btn btn-ghost">Join the lab</a>
+            <a href="contact.html#apply" class="btn btn-ghost">How to apply</a>
           </div>
         </div>
-        <div class="hero-logo"><img src="images/logo-vertical-dark.svg?v=20261219a" alt="ACPS Lab logo: a crest whose top band carries a smooth sine on the left that turns into straight finite elements joined at nodes on the right; below it the field is split into solid steel on the left and a triangulated finite-element mesh on the right; under the crest the words ACPS Lab, Advanced Cyber-Physical Systems Laboratory" width="600" height="800"></div>
+        <figure class="hero-figure">
+          <img src="images/research/t4-cylinder-test-vs-fe-lg.webp" alt="Stiffened cylinder specimen with the buckled area circled, next to its finite element result" width="1200" height="900" fetchpriority="high">
+          <figcaption>Stiffened cylinder: test (left) and simulation (right)</figcaption>
+        </figure>
       </div>
     </div>
   </section>
 
   <!-- Key numbers -->
-  <section class="section section-tint" style="padding: 2rem 0;">
+  <section class="section section-tint section-tight">
     <div class="wrap">
       <div class="stats-grid">
-        <a class="stat-card" href="projects.html"><div class="stat-val" data-count="ongoing"></div><div class="stat-lbl">Ongoing Projects</div></a>
-        <a class="stat-card" href="publications.html"><div class="stat-val" data-count="journal"></div><div class="stat-lbl">Journal Papers</div></a>
-        <a class="stat-card" href="publications.html"><div class="stat-val" data-count="conferences"></div><div class="stat-lbl">Conference Papers</div></a>
-        <a class="stat-card" href="publications.html"><div class="stat-val" data-count="transfers"></div><div class="stat-lbl">Technology Transfers</div></a>
+        <a class="stat-card" href="projects.html"><div class="stat-val" data-count="projects"></div><div class="stat-lbl">Research Projects</div></a>
+        <a class="stat-card" href="publications.html#journal"><div class="stat-val" data-count="journal"></div><div class="stat-lbl">Journal Papers</div></a>
+        <a class="stat-card" href="publications.html#conf-int"><div class="stat-val" data-count="conferences"></div><div class="stat-lbl">Conference Papers</div></a>
+        <a class="stat-card" href="publications.html#transfers"><div class="stat-val" data-count="transfers"></div><div class="stat-lbl">Technology Transfers</div></a>
       </div>
     </div>
   </section>
@@ -135,26 +152,25 @@
   <!-- About + how the work connects -->
   <section class="section">
     <div class="wrap">
-      <div class="grid-2" style="gap: 3rem; align-items: flex-start;">
+      <div class="grid-2 grid-2--wide">
         <div>
-          <span class="section-label">About</span>
-          <h2 style="margin-bottom: 1rem;">What ACPS Lab does</h2>
-          <p style="color: var(--ink-soft); line-height: 1.75;">
+          <h2>What ACPS Lab does</h2>
+          <p class="body-soft">
             A cyber-physical system couples a physical asset with the computation that senses, models and controls it.
-            ACPS Lab applies that idea to real engineering systems &mdash; ships, underwater vehicles, offshore and mechanical structures:
+            ACPS Lab applies that idea to ships, underwater vehicles, and offshore and mechanical structures:
             experiments define the physics, simulation and physics-informed AI make it fast enough to use, and digital twins put it to work in the field.
           </p>
-          <p style="color: var(--ink-soft); line-height: 1.75; margin-bottom: 0;">
-            <strong>Applied</strong> means our results leave the lab: <span data-count="pi"></span> funded projects led as principal investigator (<span data-count="projects"></span> including participation) with industry, research institutes and government,
-            <span data-count="transfers"></span> technology transfers and <span data-count="patents"></span> patent applications.
+          <p class="body-soft">
+            Prof. Park has led <span data-count="pi"></span> of <span data-count="projects"></span> funded projects as principal investigator, working with industry, research institutes and government.
+            The work has produced <span data-count="transfers"></span> technology transfers and <span data-count="patents"></span> patent applications.
           </p>
         </div>
-        <div class="lab-statement-box" style="margin: 0;">
+        <div class="lab-statement-box">
           <div class="lab-statement-title">How the work connects</div>
           <p><strong>Sense.</strong> Material tests, water-tank acoustics and field sensors capture what the physical system actually does.</p>
           <p><strong>Model.</strong> Finite element, structural-acoustic and ray-tracing simulations turn those data into validated physics models.</p>
           <p><strong>Learn.</strong> Physics-informed neural networks compress the models into surrogates fast enough for design decisions.</p>
-          <p style="margin-bottom: 0;"><strong>Twin.</strong> Digital twins close the loop, feeding live data back to monitor, control and operate marine systems.</p>
+          <p><strong>Twin.</strong> Digital twins close the loop, feeding live data back to monitor, control and operate marine systems.</p>
         </div>
       </div>
     </div>
@@ -165,25 +181,27 @@
     <div class="wrap">
       <div class="section-head section-head--row">
         <div>
-          <span class="section-label">Research thrusts</span>
           <h2>Three research thrusts, one loop</h2>
         </div>
         <a href="research.html" class="btn btn-ghost btn-sm">All research &rarr;</a>
       </div>
       <div class="pc-list">
         <a class="card thrust-card" href="research.html#structures">
+          <div class="fac-photo"><img src="images/research/t1-hero-punched-plate-sm.webp" alt="" width="640" height="427" loading="lazy"></div>
           <span class="thrust-num">01</span>
           <h3>Structural integrity under extreme conditions</h3>
           <p lang="ko">극한 환경 구조 건전성 평가</p>
           <div class="tag-row"><span class="tag">ductile fracture</span><span class="tag">nonlinear FEA</span><span class="tag">cryogenic</span><span class="tag">hydrogen embrittlement</span></div>
         </a>
         <a class="card thrust-card" href="research.html#acoustics">
+          <div class="fac-photo"><img src="images/research/t2-water-tank-test-sm.webp" alt="" width="640" height="480" loading="lazy" class="fig-bottom"></div>
           <span class="thrust-num">02</span>
           <h3>Underwater acoustics and signature control</h3>
           <p lang="ko">수중 음향 및 함정 신호 제어</p>
           <div class="tag-row"><span class="tag">target strength</span><span class="tag">URN</span><span class="tag">bubble layer</span><span class="tag">resilient mount</span></div>
         </a>
         <a class="card thrust-card" href="research.html#ai-twin">
+          <div class="fac-photo"><img src="images/research/t4-hero-cylinder-collapse-sm.webp" alt="" width="640" height="427" loading="lazy"></div>
           <span class="thrust-num">03</span>
           <h3>Physics-informed AI and digital twins</h3>
           <p lang="ko">물리정보 AI 및 디지털 트윈</p>
@@ -198,7 +216,6 @@
     <div class="wrap">
       <div class="section-head section-head--row">
         <div>
-          <span class="section-label">Selected papers</span>
           <h2>Featured publications</h2>
         </div>
         <a href="publications.html" class="btn btn-ghost btn-sm">All publications &rarr;</a>
@@ -210,38 +227,39 @@
   <!-- News, director, join -->
   <section class="section section-tint">
     <div class="wrap">
-      <div class="grid-2" style="gap: 2rem; align-items: flex-start;">
+      <div class="grid-2 grid-2--news">
         <div>
-      <div class="section-head section-head--row">
-        <div>
-          <span class="section-label">Updates</span>
-          <h2>What&rsquo;s happening</h2>
-        </div>
-        <a href="news.html" class="btn btn-ghost btn-sm">All news &rarr;</a>
-      </div>
+          <div class="section-head section-head--row">
+            <h2>What&rsquo;s happening</h2>
+            <a href="news.html" class="btn btn-ghost btn-sm">All news &rarr;</a>
+          </div>
           <ul class="news-list" id="news-list" data-limit="5"></ul>
         </div>
-        <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+        <div class="stack">
           <a class="card director-card" href="people.html">
             <img src="images/sungju-park.jpg" alt="Prof. Sung-Ju Park" width="96" height="128">
             <div>
               <span class="section-label">Director</span>
-              <h3 style="margin: 0.25rem 0;">Prof. Sung-Ju Park, Ph.D.</h3>
-              <p style="color: var(--ink-soft); font-size: 0.9375rem; margin: 0;">Assistant Professor &middot; Department of Artificial Intelligence &amp; Defense Engineering, Changwon National University</p>
+              <h3 class="card-title">Prof. Sung-Ju Park, Ph.D.</h3>
+              <p class="card-text">Assistant Professor &middot; Department of Artificial Intelligence &amp; Defense Engineering, Changwon National University</p>
             </div>
           </a>
-          <div class="card" style="padding: 1.75rem;">
-            <span class="section-label">Work with us</span>
-            <h3 style="margin: 0.25rem 0 0.75rem;">Join the lab</h3>
-            <p style="color: var(--ink-soft); font-size: 0.9375rem; line-height: 1.65;">
+          <div class="card card-pad">
+            <h3 class="card-title">Join the lab</h3>
+            <p class="card-text">
               M.S./Ph.D. positions and undergraduate research internships are open. Our students work on funded projects and have received <span data-count="student-awards"></span> student awards.
             </p>
-            <a href="contact.html" class="btn btn-teal" style="font-size: 0.875rem; padding: 0.45rem 0.9rem;">Opportunities &rarr;</a>
+            <div class="card-actions">
+              <a href="contact.html#apply" class="btn btn-teal btn-sm">How to apply</a>
+              <a class="th-more" href="contact.html#collaborate">For industry and institutes &rarr;</a>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
+
+  </main>
 
   <!-- Site Footer -->
   <footer class="site-foot">
@@ -250,7 +268,7 @@
         <div class="foot-brand">
           <p class="foot-title">Advanced Cyber-Physical Systems Laboratory (ACPS Lab)</p>
           <p>Department of Artificial Intelligence &amp; Defense Engineering &middot; Room 208, Building 4 (EoN Hall)<br>Changwon National University, 20 Changwondaehak-ro, Uichang-gu, Changwon 51140, Republic of Korea</p>
-          <p class="foot-contact"><a href="mailto:parksj0314@tu.ac.kr">parksj0314@tu.ac.kr</a> · <a href="contact.html">Contact &amp; location</a> · <a href="https://scholar.google.com/citations?user=t3eiesQAAAAJ&amp;hl=ko" target="_blank" rel="noopener">Google Scholar</a> · <a href="https://orcid.org/0000-0002-7129-8567" target="_blank" rel="noopener">ORCID</a></p>
+          <p class="foot-contact"><a href="mailto:parksj0314@tu.ac.kr">parksj0314@tu.ac.kr</a> · <a href="contact.html#contact">Contact &amp; location</a> · <a href="https://scholar.google.com/citations?user=t3eiesQAAAAJ" target="_blank" rel="noopener">Google Scholar</a> · <a href="https://orcid.org/0000-0002-7129-8567" target="_blank" rel="noopener">ORCID</a></p>
         </div>
         <div class="foot-links">
           <p class="foot-subtitle">Navigation</p>
@@ -266,14 +284,14 @@
         </div>
       </div>
       <div class="foot-copy">
-        &copy; 2026 Advanced Cyber-Physical Systems Laboratory (ACPS Lab) · Prof. Sung-Ju Park
+        &copy; Advanced Cyber-Physical Systems Laboratory (ACPS Lab) · Prof. Sung-Ju Park
       </div>
     </div>
   </footer>
 
-  <script src="data/news.js?v=20261203c"></script>
-  <script src="data/publications.js?v=20261203b"></script>
-  <script src="data/projects.js?v=20261226a"></script>
-  <script src="js/main.js?v=20261226a"></script>
+  <script src="data/news.js"></script>
+  <script src="data/publications.js"></script>
+  <script src="data/projects.js"></script>
+  <script src="js/main.js?v=20261227a"></script>
 </body>
 </html>

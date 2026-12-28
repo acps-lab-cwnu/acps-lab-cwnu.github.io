@@ -3,17 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Projects — ACPS Lab | Changwon National University</title>
-  <meta name="description" content="Complete listing of national, defense, and industrial research projects led or participated in by Prof. Sung-Ju Park.">
+  <title>Projects 연구과제 | ACPS Lab, Changwon National University</title>
+  <meta name="description" content="사이버물리시스템 연구실(ACPS Lab)의 국방, 조선해양, 정부 연구과제 목록. National, defense and industrial research projects led or participated in by Prof. Sung-Ju Park.">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript>
   <script>(function(){try{var t=localStorage.getItem('acps-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-  <link rel="stylesheet" href="css/style.css?v=20261203b">
+  <link rel="stylesheet" href="css/style.css?v=20261227a">
   <!-- Link previews (KakaoTalk, Slack, social media) -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ACPS Lab">
-  <meta property="og:title" content="Projects — ACPS Lab | Changwon National University">
-  <meta property="og:description" content="Complete listing of national, defense, and industrial research projects led or participated in by Prof. Sung-Ju Park.">
+  <meta property="og:title" content="Projects 연구과제 | ACPS Lab, Changwon National University">
+  <meta property="og:description" content="사이버물리시스템 연구실(ACPS Lab)의 국방, 조선해양, 정부 연구과제 목록. National, defense and industrial research projects led or participated in by Prof. Sung-Ju Park.">
   <meta property="og:url" content="https://acps-lab-cwnu.github.io/projects.html">
   <link rel="canonical" href="https://acps-lab-cwnu.github.io/projects.html">
   <meta property="og:image" content="https://acps-lab-cwnu.github.io/images/og-image.png?v=20261219a">
@@ -21,18 +22,20 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="ACPS Lab logo">
   <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ko_KR">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://acps-lab-cwnu.github.io/images/og-image.png?v=20261219a">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=20261203b">
   <link rel="icon" href="images/logo-icon.svg?v=20261219a" type="image/svg+xml">
 </head>
 <body data-page="projects">
+  <a class="skip-link" href="#main">Skip to main content</a>
 
   <!-- Site Header & Nav -->
   <header class="site-head">
     <div class="site-head-inner">
       <a class="brand" href="index.html">
-        <picture><source srcset="images/logo-mark-dark.svg?v=20261219a" media="(prefers-color-scheme: dark)"><img class="brand-logo" src="images/logo-mark.svg?v=20261219a" alt="ACPS Lab" width="33" height="38"></picture>
+        <picture><source srcset="images/logo-mark-dark.svg?v=20261219a" media="(prefers-color-scheme: dark)"><img class="brand-logo" src="images/logo-mark.svg?v=20261219a" alt="" width="33" height="38"></picture>
         <span class="brand-text">Advanced Cyber-Physical Systems Lab</span><span class="brand-short">ACPS Lab</span>
       </a>
       <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">&#9776;</button>
@@ -48,42 +51,46 @@
     </div>
   </header>
 
+  <main id="main" tabindex="-1">
+
   <!-- Page Banner -->
-  <section style="background: var(--bg-soft); padding: 3rem 0; border-bottom: 1px solid var(--rule);">
+  <section class="page-head">
     <div class="wrap">
-      <span class="section-label">Grants & Industry Contracts</span>
       <h1>Research Projects &amp; Grants</h1>
       <p class="count-line"><strong><span data-count="pi"></span></strong> as principal investigator &middot; <strong><span data-count="projects"></span></strong> in total including participation</p>
-      <p style="color: var(--ink-soft); max-width: var(--measure); margin-bottom: 0;">
+      <p class="lead lead--sm">
         Funded by the Korea Research Institute for Defense Technology Planning and Advancement (KRIT, under DAPA), Republic of Korea Navy, Hanwha Ocean, HD Hyundai Heavy Industries, KRISO, NRF, KIMST, NIFS, and local government bodies.
       </p>
+      <p class="head-note">Planning a similar project? <a href="contact.html#collaborate">Contact us about collaboration</a></p>
     </div>
   </section>
 
   <!-- Projects List with Filters -->
   <section class="section">
     <div class="wrap">
-      
-      <!-- Filter Bar (Ongoing vs Completed only) -->
+      <!-- Topic links, status filter and search -->
+      <nav class="jump" id="thrust-nav" aria-label="Research topic"><a href="projects.html#thrust-nav" aria-current="true">All topics</a><a href="projects.html?thrust=structures#thrust-nav">Structures</a><a href="projects.html?thrust=acoustics#thrust-nav">Acoustics</a><a href="projects.html?thrust=ai-twin#thrust-nav">AI and digital twins</a></nav>
       <div class="filter-bar">
-        <button class="filter-btn active" data-filter="all">All Projects (<span data-count="projects"></span>)</button>
+        <button class="filter-btn active" data-filter="all">All (<span data-count="projects"></span>)</button>
         <button class="filter-btn" data-filter="ongoing">Ongoing (<span data-count="ongoing"></span>)</button>
         <button class="filter-btn" data-filter="completed">Completed (<span data-count="completed"></span>)</button>
         <button class="filter-btn" data-filter="pi">As PI (<span data-count="pi"></span>)</button>
 
         <div class="search-box">
           <label class="sr-only" for="project-search">Search projects</label>
-          <input type="search" id="project-search" class="search-input" placeholder="Search by title, sponsor or role...">
+          <input type="search" id="project-search" class="search-input" placeholder="Title, sponsor or role">
         </div>
       </div>
 
-      <!-- Project Cards -->
+      <p class="result-line"><span id="result-count" role="status"></span> <button type="button" id="result-clear" hidden>Clear</button></p>
       <h2 class="sr-only">Project list</h2>
       <div class="thrust-note" id="thrust-note" hidden></div>
+      <noscript><p>This list needs JavaScript. Please turn it on, or <a href="contact.html">contact us</a> for the full record.</p></noscript>
       <div class="project-list" id="project-list"></div>
-      <p class="no-results" hidden>No matching projects.</p>
     </div>
   </section>
+
+  </main>
 
   <!-- Site Footer -->
   <footer class="site-foot">
@@ -92,7 +99,7 @@
         <div class="foot-brand">
           <p class="foot-title">Advanced Cyber-Physical Systems Laboratory (ACPS Lab)</p>
           <p>Department of Artificial Intelligence &amp; Defense Engineering &middot; Room 208, Building 4 (EoN Hall)<br>Changwon National University, 20 Changwondaehak-ro, Uichang-gu, Changwon 51140, Republic of Korea</p>
-          <p class="foot-contact"><a href="mailto:parksj0314@tu.ac.kr">parksj0314@tu.ac.kr</a> · <a href="contact.html">Contact &amp; location</a> · <a href="https://scholar.google.com/citations?user=t3eiesQAAAAJ&amp;hl=ko" target="_blank" rel="noopener">Google Scholar</a> · <a href="https://orcid.org/0000-0002-7129-8567" target="_blank" rel="noopener">ORCID</a></p>
+          <p class="foot-contact"><a href="mailto:parksj0314@tu.ac.kr">parksj0314@tu.ac.kr</a> · <a href="contact.html#contact">Contact &amp; location</a> · <a href="https://scholar.google.com/citations?user=t3eiesQAAAAJ" target="_blank" rel="noopener">Google Scholar</a> · <a href="https://orcid.org/0000-0002-7129-8567" target="_blank" rel="noopener">ORCID</a></p>
         </div>
         <div class="foot-links">
           <p class="foot-subtitle">Navigation</p>
@@ -108,12 +115,12 @@
         </div>
       </div>
       <div class="foot-copy">
-        &copy; 2026 Advanced Cyber-Physical Systems Laboratory (ACPS Lab) · Prof. Sung-Ju Park
+        &copy; Advanced Cyber-Physical Systems Laboratory (ACPS Lab) · Prof. Sung-Ju Park
       </div>
     </div>
   </footer>
 
-  <script src="data/projects.js?v=20261226a"></script>
-  <script src="js/main.js?v=20261226a"></script>
+  <script src="data/projects.js"></script>
+  <script src="js/main.js?v=20261227a"></script>
 </body>
 </html>
