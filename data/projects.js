@@ -19,6 +19,24 @@ window.PROJECTS = [
     "thrust": "acoustics"
   },
   {
+    "title": "잠수함 첨단함형 특화연구실",
+    "role": "참여연구원",
+    "start": "2023.07",
+    "end": "2028.12",
+    "task": "잠수함 표적강도 수치해석",
+    "sponsor": "KRIT",
+    "thrust": "acoustics"
+  },
+  {
+    "title": "선박연료용 e-메탄올 해상 생산플랜트 및 운영 기술개발",
+    "role": "위탁연구책임자",
+    "start": "2025.01",
+    "end": "2028.12",
+    "task": "물리정보인공신경망(physics-informed neural networks) 기반 구조모니터링",
+    "sponsor": "KIMST",
+    "thrust": "ai-twin"
+  },
+  {
     "title": "무인전력 원격통제 및 상태감시를 위한 디지털트윈 구성방안 설계단계 요구조건 도출",
     "role": "참여연구원",
     "start": "2026.04",
@@ -47,24 +65,6 @@ window.PROJECTS = [
     "task": "잠수함 음향표적강도 해석 및 평가",
     "sponsor": "HD현대중공업",
     "thrust": "acoustics"
-  },
-  {
-    "title": "잠수함 첨단함형 특화연구실",
-    "role": "참여연구원",
-    "start": "2023.07",
-    "end": "2028.12",
-    "task": "잠수함 표적강도 수치해석",
-    "sponsor": "KRIT",
-    "thrust": "acoustics"
-  },
-  {
-    "title": "선박연료용 e-메탄올 해상 생산플랜트 및 운영 기술개발",
-    "role": "위탁연구책임자",
-    "start": "2025.01",
-    "end": "2028.12",
-    "task": "물리정보인공신경망(physics-informed neural networks) 기반 구조모니터링",
-    "sponsor": "KIMST",
-    "thrust": "ai-twin"
   },
   {
     "title": "추진기 1종 구조안전성 해석 용역",
