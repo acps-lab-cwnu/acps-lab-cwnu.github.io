@@ -9,9 +9,6 @@ const boldMe = a => esc(a).replace(/Park SJ/g, '<strong>Park SJ</strong>');
 const nowYM = (() => { const d = new Date(); return d.getFullYear() + '.' + String(d.getMonth() + 1).padStart(2, '0'); })();
 const isOngoing = p => !p.done && p.end >= nowYM; // 'YYYY.MM' strings compare correctly; done: true = finished early
 const isPI = p => /책임자/.test(p.role || ''); // 연구책임자 + 위탁연구책임자
-const THRUSTS = { structures: 'Structural integrity', acoustics: 'Underwater acoustics and signature control', survivability: 'Underwater acoustics and signature control', 'ai-twin': 'Physics-informed AI and digital twins' };
-const thrustParam = (() => { const t = new URLSearchParams(location.search).get('thrust'); return THRUSTS[t] ? (t === 'survivability' ? 'acoustics' : t) : ''; })();
-const matchThrust = (itemThrust, key) => (key === 'acoustics' || key === 'survivability') ? (itemThrust === 'acoustics' || itemThrust === 'survivability') : itemThrust === key;
 
 // Search. SYN: terms that mean the same thing (lower case, no hyphens, Korean without spaces)
 const SYN = [
@@ -33,8 +30,8 @@ const squash = t => flat(t).replace(/([가-힣]) (?=[가-힣])/g, '$1');
 const known = w => SYN.find(g => g.includes(w)) || (w.length > 3 && SYN.find(g => g.includes(w.replace(/s$/, '')))); // twins = twin
 // a known term stands for its whole group; so does the beginning of one, so that typing "pin" on the way to "pinn" is not a dead end
 const variants = w => known(w) || [w, ...(w.length > 2 ? SYN.filter(g => g.some(t => t.startsWith(w))).flat() : [])];
-// English terms of up to three letters match only at the start of a word ("urn" is not in "journal"); SCIE is the index, not "science", and AI is not "air"
-const hit = (text, w) => /^(scie|ai)$/.test(w) ? new RegExp('\\b' + w + '\\b').test(text) : /^[a-z0-9]{1,3}$/.test(w) ? new RegExp('\\b' + w).test(text) : text.includes(w);
+// English terms of up to three letters match only at the start of a word ("urn" is not in "journal"); SCIE/ESCI are indexes, not "science", and AI is not "air"
+const hit = (text, w) => /^(scie|esci|ai)$/.test(w) ? new RegExp('\\b' + w + '\\b').test(text) : /^[a-z0-9]{1,3}$/.test(w) ? new RegExp('\\b' + w).test(text) : text.includes(w);
 // The phrase as typed first; only if nothing has it, every word on its own
 const matcher = (query, texts) => {
   const words = flat(query), phrase = squash(query);
@@ -44,53 +41,48 @@ const matcher = (query, texts) => {
   return text => terms.every(g => g.some(w => hit(text, w)));
 };
 
-function thrustNote(n, what, page, extra = '') {
-  const el = document.getElementById('thrust-note');
-  if (!el || !thrustParam) return;
-  el.hidden = false;
-  el.innerHTML = `<strong>${esc(THRUSTS[thrustParam])}</strong>: ${n} ${n === 1 ? what.replace(/s$/, '') : what}. <a href="${page}">Show all</a> · <a href="research.html#${thrustParam}">About this thrust</a>${extra}`;
-}
-
 // url: the publisher page while a new DOI is not registered yet; a DOI pasted as a whole address works too
 const pubLink = p => {
   const href = p.url || (p.doi ? 'https://doi.org/' + p.doi.replace(/^https?:\/\/(dx\.)?doi\.org\//, '') : '');
   return href ? `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(p.title)}</a>` : esc(p.title);
 };
 function pubItem(p) {
-  return `<div class="pub-item searchable-item">
+  const idx = (p.index || '').toLowerCase();
+  return `<div class="pub-item searchable-item" data-category="journal${idx ? ' ' + esc(idx) : ''}">
     <div class="pub-title">${pubLink(p)}</div>
     <div class="pub-authors">${boldMe(p.authors)}</div>
-    <div class="pub-journal"><span class="badge badge-${esc((p.index || '').toLowerCase())}">${esc(p.index)}</span> <span>${esc(p.venue)}${p.note ? ` (${esc(p.note)})` : ''}, ${p.year}</span></div>
+    <div class="pub-journal"><span class="badge badge-${esc(idx)}">${esc(p.index)}</span> <span>${esc(p.venue)}${p.note ? ` (${esc(p.note)})` : ''}, ${p.year}</span></div>
   </div>`;
 }
 
 const countTag = items => `<span class="yc">(${items.length})</span>`; // recounted while a filter is on
 
-function textList(title, items, id) {
+function textList(title, items, id, cat = '') {
   if (!items.length) return '';
+  const catAttr = cat ? ` data-category="${esc(cat)}"` : '';
   return `<div class="year-block" id="${id}"><h3 class="year-heading">${title} ${countTag(items)}</h3>` +
-    items.map(x => typeof x === 'string' ? x : x.text).map(t => `<div class="pub-item searchable-item"><div class="pub-authors"${ko(t)}>${boldMe(t)}</div></div>`).join('') + '</div>';
+    items.map(x => typeof x === 'string' ? x : x.text).map(t => `<div class="pub-item searchable-item"${catAttr}><div class="pub-authors"${ko(t)}>${boldMe(t)}</div></div>`).join('') + '</div>';
 }
 
 function renderData() {
   const P = window.PUBLICATIONS, J = P ? P.journal : [], PR = window.PROJECTS || [];
   const N_DATA = window.NEWS || [];
-  const counts = { journal: J.length, projects: PR.length, ongoing: PR.filter(isOngoing).length, completed: PR.filter(p => !isOngoing(p)).length, transfers: P ? P.transfers.length : 0, patents: P ? P.patents.length : 0,
-    conferences: P ? P.conference_international.length + P.conference_domestic.length : 0,
+  const ipCount = P ? (P.patents.length + P.transfers.length + P.books.length) : 0;
+  const confCount = P ? (P.conference_international.length + P.conference_domestic.length) : 0;
+  const counts = {
+    'pub-all': P ? (J.length + confCount + ipCount) : 0,
+    'pub-ip': ipCount,
+    journal: J.length, projects: PR.length, ongoing: PR.filter(isOngoing).length, completed: PR.filter(p => !isOngoing(p)).length,
+    transfers: P ? P.transfers.length : 0, patents: P ? P.patents.length : 0,
+    conferences: confCount,
     'student-awards': N_DATA.filter(x => x.type === 'Student Award').length, pi: PR.filter(isPI).length,
-    scie: J.filter(p => p.index === 'SCIE').length, scopus: J.filter(p => p.index === 'Scopus').length, kci: J.filter(p => p.index === 'KCI').length,
+    scie: J.filter(p => p.index === 'SCIE').length, esci: J.filter(p => p.index === 'ESCI').length, scopus: J.filter(p => p.index === 'Scopus').length, kci: J.filter(p => p.index === 'KCI').length,
     'news-all': N_DATA.length, 'news-event': N_DATA.filter(x => x.type === 'Event').length,
-    'news-faculty': N_DATA.filter(x => x.type === 'Faculty Award').length, 'news-student': N_DATA.filter(x => x.type === 'Student Award').length };
+    'news-faculty': N_DATA.filter(x => x.type === 'Faculty Award').length, 'news-student': N_DATA.filter(x => x.type === 'Student Award').length
+  };
   // a dash, not a wrong 0, when a data file did not load
   const from = k => /^(news|student)/.test(k) ? window.NEWS : /^(projects|ongoing|completed|pi)$/.test(k) ? window.PROJECTS : P;
   document.querySelectorAll('[data-count]').forEach(el => { const k = el.dataset.count; el.textContent = from(k) ? counts[k] ?? '' : '–'; });
-
-  // Topic links above the project and paper lists
-  const topicNav = document.getElementById('thrust-nav'), src = document.getElementById('project-list') ? PR : J;
-  if (topicNav && src.length) {
-    topicNav.innerHTML = [['', 'All topics'], ['structures', 'Structures'], ['acoustics', 'Acoustics'], ['ai-twin', 'AI and digital twins']].map(([key, label]) =>
-      `<a href="${location.pathname}${key ? '?thrust=' + key : ''}#thrust-nav" data-thrust="${key}"${key === thrustParam ? ' aria-current="true"' : ''}>${label}${key ? ` <span>${src.filter(x => matchThrust(x.thrust, key)).length}</span>` : ''}</a>`).join('');
-  }
 
   const news = document.getElementById('news-list');
   if (news && window.NEWS) {
@@ -143,24 +135,6 @@ function renderData() {
     }
   }
 
-  // Research page: papers and projects per thrust tag
-  document.querySelectorAll('[data-thrust-count]').forEach(el => {
-    const [kind, key] = el.dataset.thrustCount.split(':');
-    const list = kind === 'papers' ? P && J : window.PROJECTS;
-    el.textContent = list ? `(${list.filter(x => matchThrust(x.thrust, key)).length})` : '';
-  });
-  document.querySelectorAll('[data-thrust-papers]').forEach(ol => {
-    const list = J.filter(p => matchThrust(p.thrust, ol.dataset.thrustPapers)).sort((a, b) => (a.thrust === 'acoustics' ? 0 : 1) - (b.thrust === 'acoustics' ? 0 : 1)).slice(0, +ol.dataset.limit || 4);
-    ol.innerHTML = list.map(p => `<li>${pubLink(p)}
-      <span class="meta">${boldMe(p.authors)} · ${esc(p.venue)}, ${p.year}</span></li>`).join('');
-  });
-  document.querySelectorAll('[data-thrust-projects]').forEach(ul => {
-    const all = PR.filter(p => matchThrust(p.thrust, ul.dataset.thrustProjects)).sort((a, b) => (a.thrust === 'acoustics' ? 0 : 1) - (b.thrust === 'acoustics' ? 0 : 1));
-    const list = all.filter(isOngoing).concat(all.filter(p => !isOngoing(p))).slice(0, +ul.dataset.limit || 4);
-    ul.innerHTML = list.map(p => `<li>${isOngoing(p) ? '<span class="badge badge-ongoing">Ongoing</span>' : ''}<span${ko(p.title)}>${esc(p.title)}</span>
-      <span class="meta"><span${ko(p.sponsor)}>${esc(p.sponsor)}</span> · ${esc(p.start)} – ${esc(p.end)}</span></li>`).join('');
-  });
-
   const featured = document.getElementById('featured-pubs');
   if (featured) featured.innerHTML = J.filter(p => p.featured).map(p => `<div class="card card-pad">
       <p class="featured-venue">${esc(p.venue)}, ${p.year}</p>
@@ -173,23 +147,20 @@ function renderData() {
     const papers = list.filter(p => p.year === y);
     return `<div class="year-block" id="y${y}"><h3 class="year-heading">${y} ${countTag(papers)}</h3>${papers.map(pubItem).join('')}</div>`;
   }).join('');
-  if (pubs && P && thrustParam) {
-    const T = J.filter(p => matchThrust(p.thrust, thrustParam));
-    thrustNote(T.length, 'journal papers', 'publications.html', '. Journal papers only; conference papers, patents and transfers are on the full list.');
-    pubs.innerHTML = byYear(T);
-  } else if (pubs && P) {
+  if (pubs && P) {
     const jump = [['journal', 'Journal papers', J], ['patents', 'Patents', P.patents], ['transfers', 'Technology transfers', P.transfers], ['books', 'Books', P.books],
       ['conf-int', 'International conferences', P.conference_international], ['conf-dom', 'Domestic conferences', P.conference_domestic]];
-    document.getElementById('pub-jump').innerHTML = jump.map(([id, t, list]) => `<a href="#${id}">${t} <span>${list.length}</span></a>`).join('');
+    const pubJump = document.getElementById('pub-jump');
+    if (pubJump) pubJump.innerHTML = jump.map(([id, t, list]) => `<a href="#${id}">${t} <span>${list.length}</span></a>`).join('');
     pubs.innerHTML = '<h2 id="journal">Journal Papers</h2>' +
       '<nav class="jump" aria-label="Journal papers by year">' + yearsOf(J).map(y => `<a href="#y${y}">${y}</a>`).join('') + '</nav>' + byYear(J) +
       '<h2 class="pub-part">Patents, Technology Transfers &amp; Books</h2>' +
-      textList('Patent Applications', P.patents, 'patents') +
-      textList('Technology Transfers', P.transfers, 'transfers') +
-      textList('Books', P.books, 'books') +
+      textList('Patent Applications', P.patents, 'patents', 'ip') +
+      textList('Technology Transfers', P.transfers, 'transfers', 'ip') +
+      textList('Books', P.books, 'books', 'ip') +
       '<h2 class="pub-part">Conference Papers</h2>' +
-      textList('International Conferences', P.conference_international, 'conf-int') +
-      textList('Domestic Conferences', P.conference_domestic, 'conf-dom');
+      textList('International Conferences', P.conference_international, 'conf-int', 'conference') +
+      textList('Domestic Conferences', P.conference_domestic, 'conf-dom', 'conference');
   }
 
   const proj = document.getElementById('project-list');
@@ -198,17 +169,23 @@ function renderData() {
         <div><h4 class="project-title"${ko(p.title)}>${esc(p.title)}</h4>${p.task ? `<p class="project-task"${ko(p.task)}>${esc(p.task)}</p>` : ''}</div>
         <div class="project-meta"><strong${ko(p.sponsor)}>${esc(p.sponsor)}</strong><span>${esc(p.start)} – ${esc(p.end)}</span></div>
         ${p.role ? `<span class="badge badge-${isPI(p) ? 'pi' : 'copi'}"${ko(p.role)}>${esc(p.role)}</span>` : ''}</div>`;
-    const list = thrustParam ? PR.filter(p => matchThrust(p.thrust, thrustParam)) : PR;
-    if (thrustParam) {
-      const subCounts = { projects: list.length, ongoing: list.filter(isOngoing).length, completed: list.filter(p => !isOngoing(p)).length, pi: list.filter(isPI).length };
-      document.querySelectorAll('.filter-bar [data-count]').forEach(el => { if (subCounts[el.dataset.count] !== undefined) el.textContent = subCounts[el.dataset.count]; });
-    }
-    thrustNote(list.length, 'projects', 'projects.html');
-    // ongoing first, then finished projects by the year they ended
+    // ongoing first, then finished projects by the year they ended (all sorted descending)
     const endYear = p => p.end.slice(0, 4);
-    const block = (title, items) => items.length ? `<div class="year-block"><h3 class="year-heading">${title} ${countTag(items)}</h3>${items.map(card).join('')}</div>` : '';
-    const done = list.filter(p => !isOngoing(p)).sort((a, b) => (b.end + b.start).localeCompare(a.end + a.start));
-    proj.innerHTML = block('Ongoing', list.filter(isOngoing)) + [...new Set(done.map(endYear))].map(y => block(`Completed in ${y}`, done.filter(p => endYear(p) === y))).join('');
+    const block = (title, items, id) => items.length ? `<div class="year-block" id="${id}"><h3 class="year-heading">${title} ${countTag(items)}</h3>${items.map(card).join('')}</div>` : '';
+    const ongoing = PR.filter(isOngoing).sort((a, b) => (b.start + b.end).localeCompare(a.start + a.end));
+    const done = PR.filter(p => !isOngoing(p)).sort((a, b) => (b.end + b.start).localeCompare(a.end + a.start));
+    const doneYears = [...new Set(done.map(endYear))].sort((a, b) => b.localeCompare(a));
+    const projJump = document.getElementById('proj-jump');
+    if (projJump) {
+      const jumpLinks = [];
+      if (ongoing.length) jumpLinks.push(`<a href="#proj-ongoing">Ongoing <span>${ongoing.length}</span></a>`);
+      doneYears.forEach(y => {
+        const n = done.filter(p => endYear(p) === y).length;
+        if (n) jumpLinks.push(`<a href="#proj-${y}">${y} <span>${n}</span></a>`);
+      });
+      projJump.innerHTML = jumpLinks.join('');
+    }
+    proj.innerHTML = block('Ongoing', ongoing, 'proj-ongoing') + doneYears.map(y => block(`Completed in ${y}`, done.filter(p => endYear(p) === y), `proj-${y}`)).join('');
   }
 }
 
@@ -396,7 +373,55 @@ document.addEventListener('DOMContentLoaded', () => {
       while (el && el.tagName !== 'H2') { if (el.classList.contains('year-block') && el.style.display !== 'none') any = true; el = el.nextElementSibling; }
       h.style.display = any ? '' : 'none';
     });
-    document.querySelectorAll('#pub-jump, #pub-list > .jump').forEach(n => { n.hidden = q !== ''; });
+
+    // Update #proj-jump pills and hide jump bar when fewer than 2 targets remain visible
+    const projJump = document.getElementById('proj-jump');
+    if (projJump) {
+      let visibleProjLinks = 0;
+      projJump.querySelectorAll('a[href^="#"]').forEach(a => {
+        const targetEl = document.getElementById(a.getAttribute('href').slice(1));
+        const n = targetEl ? [...targetEl.querySelectorAll('.searchable-item')].filter(el => el.style.display !== 'none').length : 0;
+        const sp = a.querySelector('span');
+        if (sp) sp.textContent = n;
+        a.hidden = n === 0;
+        if (n > 0) visibleProjLinks++;
+      });
+      projJump.hidden = visibleProjLinks < 2;
+    }
+
+    // Update journal year jump bar (#pub-list > .jump): hide when zero journal year blocks are visible (or when searching)
+    const journalBlocks = [...document.querySelectorAll('#pub-list > .year-block[id^="y"]')];
+    const anyJournalYear = journalBlocks.some(b => b.style.display !== 'none');
+    document.querySelectorAll('#pub-list > .jump').forEach(nav => {
+      nav.querySelectorAll('a[href^="#"]').forEach(a => {
+        const targetEl = document.getElementById(a.getAttribute('href').slice(1));
+        a.hidden = !targetEl || targetEl.style.display === 'none';
+      });
+      nav.hidden = q !== '' || !anyJournalYear;
+    });
+
+    // Update #pub-jump section pills and hide jump bar when fewer than 2 targets remain visible
+    const pubJump = document.getElementById('pub-jump');
+    if (pubJump) {
+      const visibleJournalItems = journalBlocks.reduce((acc, b) => acc + [...b.querySelectorAll('.searchable-item')].filter(el => el.style.display !== 'none').length, 0);
+      let visiblePubLinks = 0;
+      pubJump.querySelectorAll('a[href^="#"]').forEach(a => {
+        const id = a.getAttribute('href').slice(1);
+        let n = 0;
+        if (id === 'journal') {
+          n = visibleJournalItems;
+        } else {
+          const targetEl = document.getElementById(id);
+          n = targetEl ? [...targetEl.querySelectorAll('.searchable-item')].filter(el => el.style.display !== 'none').length : 0;
+        }
+        const sp = a.querySelector('span');
+        if (sp) sp.textContent = n;
+        a.hidden = n === 0;
+        if (n > 0) visiblePubLinks++;
+      });
+      pubJump.hidden = visiblePubLinks < 2;
+    }
+
     if (clearBtn) clearBtn.hidden = !filtered;
     clearTimeout(hold); clearTimeout(timer);
     timer = setTimeout(() => { // wait for a pause in typing before announcing the count and touching the address
@@ -404,11 +429,6 @@ document.addEventListener('DOMContentLoaded', () => {
       activeCat === 'all' ? params.delete('status') : params.set('status', activeCat);
       q ? params.set('q', q) : params.delete('q');
       history.replaceState(null, '', withParams(params) + (filtered ? '' : location.hash));
-      document.querySelectorAll('#thrust-nav a').forEach(a => { // changing the topic keeps the status and the search
-        const p = new URLSearchParams(params);
-        a.dataset.thrust ? p.set('thrust', a.dataset.thrust) : p.delete('thrust');
-        a.href = withParams(p) + '#thrust-nav'; // land on the list, not on the page head
-      });
     }, 300);
   }
 

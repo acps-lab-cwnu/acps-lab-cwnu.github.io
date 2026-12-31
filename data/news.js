@@ -8,7 +8,7 @@ window.NEWS = [
     "type": "Event",
     "pinned": true,
     "title": "We are recruiting M.S./Ph.D. students and undergraduate researchers",
-    "summary": "ACPS Lab at the Department of Artificial Intelligence & Defense Engineering, Changwon National University is welcoming motivated graduate students and undergraduate research interns in structural integrity, underwater acoustics (TS & URN), and physics-informed AI & digital twins. Tuition support, monthly stipends, and conference travel are provided.",
+    "summary": "ACPS Lab at the Department of Artificial Intelligence & Defense Engineering, Changwon National University is welcoming motivated graduate students and undergraduate research interns in extreme structural mechanics, underwater radiated noise (URN), target strength and RCS survivability, physics-informed AI, and marine digital twins. Tuition support, monthly stipends, and conference travel are provided.",
     "url": "contact.html#apply",
     "linkLabel": "How to apply"
   },

@@ -4,17 +4,22 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Research 연구 분야 | ACPS Lab, Changwon National University</title>
-  <meta name="description" content="사이버물리시스템 연구실(ACPS Lab)의 연구 분야: 구조 건전성, 수중음향과 신호 제어, 물리정보 AI와 디지털 트윈. Structural integrity under extreme conditions, underwater acoustics and signature control, and physics-informed AI and digital twins.">
+  <meta name="description" content="사이버물리시스템 연구실(ACPS Lab) 4대 핵심 연구 분야: 연성 파단·손상 평가, 구조 최적설계 & 물리정보 AI, 통합생존성(수중방사소음·표적강도·레이더 피격점), 디지털 트윈·무인체계. Four core research areas: ductile fracture and damage assessment, structural optimization and physics-informed AI, integrated survivability (URN, TS, RCS), and digital twin unmanned systems.">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"></noscript>
   <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript>
   <script>(function(){try{var t=localStorage.getItem('acps-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-  <link rel="stylesheet" href="css/style.css?v=20261228a">
+  <link rel="stylesheet" href="css/style.css?v=20261231b">
+  <link rel="stylesheet" href="css/figures.css?v=20261231b">
   <!-- Link previews (KakaoTalk, Slack, social media) -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ACPS Lab">
   <meta property="og:title" content="Research 연구 분야 | ACPS Lab, Changwon National University">
-  <meta property="og:description" content="사이버물리시스템 연구실(ACPS Lab)의 연구 분야: 구조 건전성, 수중음향과 신호 제어, 물리정보 AI와 디지털 트윈. Structural integrity under extreme conditions, underwater acoustics and signature control, and physics-informed AI and digital twins.">
+  <meta property="og:description" content="사이버물리시스템 연구실(ACPS Lab) 4대 핵심 연구 분야: 연성 파단·손상 평가, 구조 최적설계 & 물리정보 AI, 통합생존성(수중방사소음·표적강도·레이더 피격점), 디지털 트윈·무인체계. Four core research areas: ductile fracture and damage assessment, structural optimization and physics-informed AI, integrated survivability (URN, TS, RCS), and digital twin unmanned systems.">
   <meta property="og:url" content="https://acps-lab-cwnu.github.io/research.html">
   <link rel="canonical" href="https://acps-lab-cwnu.github.io/research.html">
   <meta property="og:image" content="https://acps-lab-cwnu.github.io/images/og-image.png?v=20261219a">
@@ -56,97 +61,237 @@
   <!-- Page Banner -->
   <section class="page-head">
     <div class="wrap">
-      <h1>Three research thrusts</h1>
+      <h1>Research Areas</h1>
       <p class="lead">
-        Structural integrity is the foundation; underwater acoustics and signature control extend it to naval stealth and survivability; physics-informed AI and digital twins make it fast and live.
-        Each thrust lists its methods, figures, recent papers and projects. For how these grew over time, see the <a href="people.html#trajectory">Career Milestone Summary</a>.
+        Our research is structured into four core areas spanning extreme mechanics to live unmanned digital twins: ductile fracture and damage assessment, structural optimization and physics-informed AI, integrated survivability (with URN, active sonar TS, and radar RCS separated into dedicated tracks), and real-time USV/UGV digital twins.
+        For how these evolved over time, see the <a href="people.html#trajectory">Career Milestone Summary</a>.
       </p>
-      <nav class="jump jump--head" aria-label="Research thrusts"><a href="#structures">Structural integrity</a><a href="#acoustics">Underwater acoustics</a><a href="#ai-twin">AI and digital twins</a></nav>
+      <nav class="jump jump--head" aria-label="Research areas">
+        <a href="#fracture">01 Ductile Fracture</a>
+        <a href="#ai-design">02 Optimization &amp; AI</a>
+        <a href="#survivability">03 Survivability (URN &middot; TS &middot; RCS)</a>
+        <a href="#digital-twin">04 Digital Twin</a>
+      </nav>
     </div>
   </section>
 
-  <!-- Research thrusts (papers and projects are filled from data/*.js by thrust tag) -->
-  <section class="section th" id="structures">
+  <!-- 01. Ductile Fracture & Damage Assessment -->
+  <section class="section th" id="fracture">
+    <span id="structures" aria-hidden="true"></span>
     <div class="wrap">
       <article class="ph ph-1">
         <div class="ph-text">
           <div class="ph-head"><span class="ph-num">01</span></div>
-          <h2 class="th-title">Structural integrity under extreme conditions</h2>
-          <p class="ph-ko" lang="ko">극한 환경 구조 건전성 평가</p>
-          <p class="th-lead">How marine steels and structures deform, fracture and fatigue under impact, cryogenic temperature and hydrogen, and how to carry that into full-scale design assessment.</p>
-          <ul class="th-focus"><li>Material database: quasi-static, high-strain-rate, cryogenic and hydrogen-charged tests of ship, pipeline and tank steels</li><li>Ductile fracture and fatigue constitutive models implemented in nonlinear finite element analysis</li><li>Collision, grounding, punching and ultimate strength of ship and offshore structures</li><li>Subsea and offshore components: hydrogen pipelines, pressure hulls, risers and moorings</li></ul>
-          <div class="tag-row"><span class="tag">ductile fracture</span><span class="tag">nonlinear FEA</span><span class="tag">cryogenic</span><span class="tag">hydrogen embrittlement</span><span class="tag">low-cycle fatigue</span></div>
+          <h2 class="th-title">Ductile Fracture &amp; Damage Assessment</h2>
+          <p class="ph-ko" lang="ko">연성 파단 · 손상 평가</p>
+          <p class="th-lead">Characterizing how marine, pipeline, and cargo-tank steels deform and rupture under extreme loading—connecting multi-axial coupon testing, 3D fracture surfaces, and user-defined subroutines to full-scale collision and safety assessment.</p>
+          <ul class="th-focus">
+            <li>Multi-axial and extreme-condition testing: quasi-static, high-strain-rate, cryogenic, hydrogen-charged, extremely low-cycle fatigue, and pre-cracked tension experiments</li>
+            <li>3D fracture strain surfaces in stress triaxiality and Lode-angle space, Swift–Voce flow stress, nonlinear damage accumulation, and Abaqus VUMAT/UMAT implementation</li>
+            <li>Unstiffened and stiffened panel punching experiments validated against international structural benchmarks (MARSTRUCT and Sandia)</li>
+            <li>Full-scale structural damage assessment: ship collision and grounding, marine accident investigation, and floating SMR collision-protection barriers</li>
+          </ul>
+          <div class="tag-row"><span class="tag">ductile fracture</span><span class="tag">3D locus</span><span class="tag">VUMAT / UMAT</span><span class="tag">cryogenic &amp; H<sub>2</sub></span><span class="tag">collision &amp; SMR</span></div>
         </div>
         <div class="ph-media rf">
-          <figure class="rf-hero"><a href="images/research/t1-punch-test-vs-fe.jpg" target="_blank" rel="noopener"><img src="images/research/t1-punch-test-vs-fe-lg.webp" alt="Enlarge figure: plate torn open in a punching test, next to the same tear in a finite element simulation" width="1200" height="900" fetchpriority="high"></a><figcaption><b>Punching test (left) and finite element simulation (right)</b></figcaption></figure>
+          <figure class="rf-hero"><a href="images/research/cover-01-structures.jpg" target="_blank" rel="noopener"><img src="images/research/cover-01-structures-lg.webp" alt="Enlarge figure: nonlinear finite element simulation of ductile fracture tearing in a stiffened steel marine plate" width="1200" height="800" fetchpriority="high"></a><figcaption><b>Nonlinear FEA of ductile fracture tearing in stiffened marine plating</b></figcaption></figure>
           <div class="rf-row">
-            <figure class="rf-item"><a href="images/research/t4-cylinder-test-vs-fe.jpg" target="_blank" rel="noopener"><img src="images/research/t4-cylinder-test-vs-fe-sm.webp" alt="Enlarge figure: stiffened cylinder specimen with the buckled area circled, next to its finite element result" width="640" height="480" loading="lazy"></a><figcaption><b>Stiffened cylinder: test (left) and simulation (right)</b></figcaption></figure>
-            <figure class="rf-item"><a href="images/research/t1-hero-punched-plate.jpg" target="_blank" rel="noopener"><img src="images/research/t1-hero-punched-plate-sm.webp" alt="Enlarge figure: steel plate with a curved tear around the punched area" width="640" height="427" loading="lazy"></a><figcaption><b>Punched steel plate after fracture</b></figcaption></figure>
-            <figure class="rf-item"><a href="images/trajectory/p1-camera.jpg" target="_blank" rel="noopener"><img src="images/trajectory/p1-camera-sm.webp" alt="Enlarge figure: high-speed camera facing the window of a temperature chamber in a testing machine" width="640" height="452" loading="lazy"></a><figcaption><b>Temperature chamber and high-speed camera</b></figcaption></figure>
+            <figure class="rf-item"><a href="images/research/t1-hero-punched-plate.jpg" target="_blank" rel="noopener"><img src="images/research/t1-hero-punched-plate-sm.webp" alt="Enlarge figure: torn steel plate specimen after quasi-static punching fracture test" width="640" height="427" loading="lazy"></a><figcaption><b>Punched steel fracture specimen</b></figcaption></figure>
+            <figure class="rf-item"><a href="images/research/t1-punch-test-vs-fe.jpg" target="_blank" rel="noopener"><img src="images/research/t1-punch-test-vs-fe-lg.webp" alt="Enlarge figure: plate torn open in a punching test next to its finite element simulation" width="640" height="480" loading="lazy"></a><figcaption><b>Punching fracture: test vs. FEA</b></figcaption></figure>
+            <figure class="rf-item"><a href="images/research/t4-cylinder-test-vs-fe.jpg" target="_blank" rel="noopener"><img src="images/research/t4-cylinder-test-vs-fe-sm.webp" alt="Enlarge figure: stiffened cylinder specimen after collapse test next to its finite element result" width="640" height="480" loading="lazy"></a><figcaption><b>Stiffened cylinder: test vs. FEA</b></figcaption></figure>
           </div>
         </div>
       </article>
-      <div class="th-out ph-1">
-        <div><h3>Papers <span data-thrust-count="papers:structures"></span></h3><ol class="th-list" data-thrust-papers="structures" data-limit="4"></ol><a class="th-more" href="publications.html?thrust=structures">All papers in this thrust &rarr;</a></div>
-        <div><h3>Projects <span data-thrust-count="projects:structures"></span></h3><ul class="th-list" data-thrust-projects="structures" data-limit="4"></ul><a class="th-more" href="projects.html?thrust=structures">All projects in this thrust &rarr;</a></div>
+      <div class="ph-diagrams">
+        <div class="cp-figure" data-figure="fracture-pipeline">
+          <p class="cpf-fallback">Constitutive and ductile fracture pipeline: coupon testing (cryogenic, hydrogen-charged, high-rate impact) calibrates 3D fracture loci and VUMAT/UMAT subroutines for full-scale nonlinear FEA of collision, punching, and structural collapse.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="section section-tint th" id="acoustics">
-    <span id="survivability" aria-hidden="true"></span>
+  <!-- 02. Structural Optimization & Physics-Informed AI -->
+  <section class="section section-tint th" id="ai-design">
+    <span id="pinn" aria-hidden="true"></span>
+    <span id="ai-twin" aria-hidden="true"></span>
     <div class="wrap">
       <article class="ph ph-2 ph-flip">
         <div class="ph-text">
           <div class="ph-head"><span class="ph-num">02</span></div>
-          <h2 class="th-title">Underwater acoustics and signature control</h2>
-          <p class="ph-ko" lang="ko">수중 음향 및 함정 신호 제어</p>
-          <p class="th-lead">How hull structures radiate and scatter sound underwater, and how bubble layers, resilient mounts and coatings make naval platforms quieter and harder to detect.</p>
-          <ul class="th-focus"><li>Target strength (TS): GPU-accelerated acoustic ray-shooting and scattering analysis for full-scale submarine hulls, validated by water-tank measurements and bistatic analysis</li><li>Underwater radiated noise (URN): structure-borne transfer functions, propeller-induced vibration and noise, and acoustic insertion loss from air-bubble cap layers</li><li>Vibration isolation and naval stealth M&amp;S: hyperelastic resilient mounts under preload, acoustic absorbing materials, and signature-based naval survivability assessment</li></ul>
-          <div class="tag-row"><span class="tag">target strength</span><span class="tag">URN</span><span class="tag">acoustic stealth</span><span class="tag">bubble layer</span><span class="tag">resilient mount</span></div>
+          <h2 class="th-title">Structural Optimization &amp; Physics-Informed AI</h2>
+          <p class="ph-ko" lang="ko">구조 최적설계 &amp; 물리정보 AI</p>
+          <p class="th-lead">Coupling nonlinear marine structural design with physics-informed neural networks—embedding buckling codes, analytical formulas, and time-series dynamics directly into AI models for millisecond optimization and monitoring.</p>
+          <ul class="th-focus">
+            <li>Marine &amp; energy structural design: sinusoidal corrugated-web H-beams, offshore floating fish cages, 15-MW wind dynamic power cables, subsea manifolds, clean-fuel (e-methanol / LH<sub>2</sub>) structures, D-rings, resilient mounts, and modular underwater hulls</li>
+            <li>Physics-Informed (PINN) and Data Information Integrated Neural Networks (DINN) integrating engineering design codes for ring-stiffened pressure cylinders and torispherical domes</li>
+            <li>NARX nonlinear dynamic system identification for floating offshore wind power-cable curvature and real-time mooring health monitoring</li>
+            <li>Physics-Guided Neural Networks (PGNN) extending analytical overpressure formulas for scaled compressed-water launch tubes</li>
+          </ul>
+          <div class="tag-row"><span class="tag">PINN / DINN</span><span class="tag">NARX</span><span class="tag">PGNN</span><span class="tag">optimal design</span><span class="tag">offshore &amp; subsea</span></div>
         </div>
         <div class="ph-media rf">
-          <figure class="rf-hero"><a href="images/research/t2-water-tank-test.jpg" target="_blank" rel="noopener"><img src="images/research/t2-water-tank-test-lg.webp" alt="Enlarge figure: stiffened plate with air bubble caps hanging above a water tank, with its vibration exciter and supports labelled" width="1200" height="900" class="fig-bottom" loading="lazy"></a><figcaption><b>Stiffened plate with air bubble caps in the water tank</b></figcaption></figure>
+          <figure class="rf-hero"><a href="images/research/cover-04-pinn.jpg" target="_blank" rel="noopener"><img src="images/research/cover-04-pinn-lg.webp" alt="Enlarge figure: nonlinear FEA collapse mode of a ring-stiffened pressure cylinder alongside the HY-80, HY-100, and HY-130 collapse-pressure dataset across D/t ratios" width="1200" height="800" loading="lazy"></a><figcaption><b>Ring-stiffened cylinder FEA collapse mode &amp; pressure-hull collapse database</b><span class="rf-src">Thin-Walled Structures · IJNAOE, 2026</span></figcaption></figure>
           <div class="rf-row">
-            <figure class="rf-item"><a href="images/research/t2-mount-fe.jpg" target="_blank" rel="noopener"><img src="images/research/t2-mount-fe-sm.webp" alt="Enlarge figure: cross-section of a resilient mount finite element model under preload" width="640" height="480" loading="lazy"></a><figcaption><b>Resilient mount FE model under preload</b></figcaption></figure>
-            <figure class="rf-item"><a href="images/research/t2-hero-bubble-cap-field.jpg" target="_blank" rel="noopener"><img src="images/research/t2-hero-bubble-cap-field-sm.webp" alt="Enlarge figure: simulated acoustic pressure around air bubble caps beneath a plate" width="640" height="427" loading="lazy"></a><figcaption><b>Acoustic pressure around air bubble caps beneath a plate</b></figcaption></figure>
-            <figure class="rf-item"><a href="images/research/t2-submarine-ts-optix.jpg" target="_blank" rel="noopener"><img src="images/research/t2-submarine-ts-optix-sm.webp" alt="Enlarge figure: two submarine surface meshes" width="640" height="480" loading="lazy"></a><figcaption><b>Submarine meshes for target strength analysis</b></figcaption></figure>
+            <figure class="rf-item rf-item--plot"><a href="images/research/pinn-dinn-parity.jpg" target="_blank" rel="noopener"><img src="images/research/pinn-dinn-parity-sm.webp" alt="Enlarge figure: DINN predicted versus actual collapse pressure parity plot achieving R-squared 0.998" width="640" height="585" loading="lazy"></a><figcaption><b>DINN collapse parity (R&sup2; = 0.998)</b></figcaption></figure>
+            <figure class="rf-item"><a href="images/research/t4-dome-buckling.jpg" target="_blank" rel="noopener"><img src="images/research/t4-dome-buckling-sm.webp" alt="Enlarge figure: top and side buckling modes of a DINN-optimized torispherical dome under external pressure" width="640" height="480" loading="lazy"></a><figcaption><b>Torispherical dome buckling modes</b></figcaption></figure>
+            <figure class="rf-item"><a href="images/research/struct-cable-3d-fem.jpg" target="_blank" rel="noopener"><img src="images/research/struct-cable-3d-fem-sm.webp" alt="Enlarge figure: 3D solid finite element cutaway mesh of a 66 kV dynamic submarine power cable" width="640" height="480" loading="lazy"></a><figcaption><b>66 kV dynamic submarine cable 3D FEM</b></figcaption></figure>
           </div>
         </div>
       </article>
-      <div class="th-out ph-2">
-        <div><h3>Papers <span data-thrust-count="papers:acoustics"></span></h3><ol class="th-list" data-thrust-papers="acoustics" data-limit="4"></ol><a class="th-more" href="publications.html?thrust=acoustics">All papers in this thrust &rarr;</a></div>
-        <div><h3>Projects <span data-thrust-count="projects:acoustics"></span></h3><ul class="th-list" data-thrust-projects="acoustics" data-limit="4"></ul><a class="th-more" href="projects.html?thrust=acoustics">All projects in this thrust &rarr;</a></div>
+      <div class="ph-diagrams">
+        <div class="cp-figure" data-figure="pinn-architecture">
+          <p class="cpf-fallback">Physics-informed neural network (PINN) surrogate architecture mapping geometric and material inputs through hidden layers to collapse/buckling predictions (P_cr, P_c) trained with composite data, geometry, and buckling-limit losses for rapid design optimization.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="section th" id="ai-twin">
+  <!-- 03. Integrated Survivability (URN · TS · RCS — separated into three independent tracks) -->
+  <section class="section th" id="survivability">
+    <span id="acoustics" aria-hidden="true"></span>
+    <span id="signature" aria-hidden="true"></span>
     <div class="wrap">
-      <article class="ph ph-3">
-        <div class="ph-text">
-          <div class="ph-head"><span class="ph-num">03</span></div>
-          <h2 class="th-title">Physics-informed AI and digital twins</h2>
-          <p class="ph-ko" lang="ko">물리정보 AI 및 디지털 트윈</p>
-          <p class="th-lead">How to make physics models fast enough to design with and to run alongside a real system, and how to keep the virtual and the real in sync.</p>
-          <ul class="th-focus"><li>Physics-informed and data-integrated neural networks for collapse strength and optimal design of stiffened cylinders and domes</li><li>AI-based structural health monitoring and sensing (IoT, vision) for offshore plants and pipelines</li><li>Real-time digital-twin simulators for remote control and monitoring of unmanned vessels</li></ul>
-          <div class="tag-row"><span class="tag">PINN</span><span class="tag">DNN</span><span class="tag">digital twin</span><span class="tag">unmanned vessels</span><span class="tag">SHM</span></div>
-          <div class="rf rf-side">
-            <figure class="rf-item"><a href="images/research/t4-boat-field-test.jpg" target="_blank" rel="noopener"><img src="images/research/t4-boat-field-test-sm.webp" alt="Enlarge figure: a person seen from behind turns a steering wheel on the shore while a small unmanned boat runs on the water" width="600" height="338" loading="lazy"></a><figcaption><b>Field test of an unmanned boat steered remotely from the shore</b></figcaption></figure>
+      <div class="th-umbrella">
+        <div class="ph-head"><span class="ph-num">03</span></div>
+        <h2 class="th-title">Integrated Survivability (URN &middot; TS &middot; RCS)</h2>
+        <p class="ph-ko" lang="ko">통합생존성 — 수중방사소음 · 표적강도 · 레이더 피격점</p>
+        <p class="th-lead">Naval and underwater signature control spans three independent physical mechanisms. We separate passive self-noise control (URN), active sonar scattering (TS), and radar hit-point survivability (RCS) into dedicated experimental and numerical tracks.</p>
+      </div>
+
+      <!-- 03.1 Underwater Radiated Noise (URN) -->
+      <div class="sub-track" id="urn">
+        <article class="ph ph-3">
+          <div class="ph-text">
+            <div class="ph-head"><span class="sub-num">03.1 · URN</span></div>
+            <h3 class="sub-title">Underwater Radiated Noise &amp; Vibration Control</h3>
+            <p class="ph-ko" lang="ko">수중방사소음 및 진동 제어</p>
+            <p class="th-lead">Suppressing structure-borne vibration and self-noise radiated from onboard machinery and propellers into water through resilient mounts, vibro-acoustic transfer analysis, and air-bubble barriers.</p>
+            <ul class="th-focus">
+              <li>Structure-borne URN transfer functions and acoustic radiation efficiency validated in reverberant basins and open-water trials, including ICES 209 noise evaluation for USVs/UUVs</li>
+              <li>Air-bubble cap and bubble-layer insertion loss beneath fluid-loaded plates (25–35+ dB attenuation in the 0.5–1.0 kHz resonance band)</li>
+              <li>Hyperelastic constitutive characterization of preloaded resilient mounts and propeller flow-induced vibration and radiated noise</li>
+            </ul>
+            <div class="tag-row"><span class="tag">URN</span><span class="tag">air-bubble layer</span><span class="tag">resilient mount</span><span class="tag">ICES 209</span><span class="tag">propeller noise</span></div>
+          </div>
+          <div class="ph-media rf">
+            <figure class="rf-hero"><a href="images/research/t2-water-tank-test.jpg" target="_blank" rel="noopener"><img src="images/research/t2-water-tank-test-lg.webp" alt="Enlarge figure: laboratory water-tank underwater radiated noise test setup showing a four-edge stiffened plate with air bubble caps and a vibration exciter" width="1200" height="800" loading="lazy"></a><figcaption><b>Laboratory water-tank URN &amp; air-bubble cap experiment on a stiffened plate</b><span class="rf-src">Applied Acoustics, 2026</span></figcaption></figure>
+            <div class="rf-row">
+              <figure class="rf-item"><a href="images/research/urn-underwater-bubbles.jpg" target="_blank" rel="noopener"><img src="images/research/urn-underwater-bubbles-sm.webp" alt="Enlarge figure: underwater photograph of air-bubble caps adhering beneath a submerged plate" width="640" height="482" loading="lazy"></a><figcaption><b>Underwater air-bubble cap layer</b></figcaption></figure>
+              <figure class="rf-item"><a href="images/research/t2-mount-fe.jpg" target="_blank" rel="noopener"><img src="images/research/t2-mount-fe-sm.webp" alt="Enlarge figure: cross-section of a hyperelastic resilient mount finite element model under preload" width="640" height="480" loading="lazy"></a><figcaption><b>Preloaded resilient mount FE model</b></figcaption></figure>
+              <figure class="rf-item"><a href="images/research/t2-hero-bubble-cap-field.jpg" target="_blank" rel="noopener"><img src="images/research/t2-hero-bubble-cap-field-sm.webp" alt="Enlarge figure: simulated acoustic pressure field around air bubble caps beneath a vibrating plate" width="640" height="427" loading="lazy"></a><figcaption><b>Acoustic pressure around bubble caps</b></figcaption></figure>
+            </div>
+          </div>
+        </article>
+        <div class="ph-diagrams">
+          <div class="cp-figure" data-figure="urn-control">
+            <p class="cpf-fallback">Underwater radiated noise (URN) attenuation path: machinery and propeller excitation passes through preloaded hyperelastic resilient mounts, stiffened hull structures, and air-bubble cap layers to minimize far-field radiated noise.</p>
           </div>
         </div>
+      </div>
+
+      <!-- 03.2 Acoustic Target Strength (TS) -->
+      <div class="sub-track" id="ts">
+        <article class="ph ph-3 ph-flip">
+          <div class="ph-text">
+            <div class="ph-head"><span class="sub-num">03.2 · TS</span></div>
+            <h3 class="sub-title">Acoustic Target Strength Analysis &amp; Reduction</h3>
+            <p class="ph-ko" lang="ko">표적강도 해석 · 계측 및 저감</p>
+            <p class="th-lead">Predicting and minimizing active sonar echoes scattered from underwater hulls via GPU ray-tracing, compact tank measurements, and multi-layer acoustic absorbers.</p>
+            <ul class="th-focus">
+              <li>GPU-accelerated NVIDIA OptiX shooting-and-bouncing rays (SBR) solver (251&times; speedup) for near- and far-field monostatic and bistatic Target Strength (TS)</li>
+              <li>Small water-tank cumulative-energy TS measurement procedure and equivalent acoustic impedance inversion</li>
+              <li>10-layer acoustic absorbing material architectures and metamaterial coatings for underwater hull TS reduction</li>
+            </ul>
+            <div class="tag-row"><span class="tag">target strength (TS)</span><span class="tag">OptiX GPU 251&times;</span><span class="tag">10-layer absorber</span><span class="tag">bistatic TS</span></div>
+          </div>
+          <div class="ph-media rf">
+            <figure class="rf-hero"><a href="images/research/cover-03-signature.jpg" target="_blank" rel="noopener"><img src="images/research/cover-03-signature-lg.webp" alt="Enlarge figure: NVIDIA OptiX GPU shooting-and-bouncing rays phase-fringe target strength computation on a full-scale underwater hull" width="1200" height="800" loading="lazy"></a><figcaption><b>NVIDIA OptiX GPU ray-shooting target strength computation on an underwater hull</b><span class="rf-src">IJNAOE, 2026</span></figcaption></figure>
+            <div class="rf-row rf-row--2">
+              <figure class="rf-item rf-item--plot"><a href="images/research/sig-small-tank-ts.jpg" target="_blank" rel="noopener"><img src="images/research/sig-small-tank-ts-sm.webp" alt="Enlarge figure: small water-tank cumulative-energy target strength test setup with projector, hydrophone, and submerged target" width="640" height="316" loading="lazy"></a><figcaption><b>Small water-tank TS measurement</b><span class="rf-src">IJNAOE, 2026</span></figcaption></figure>
+              <figure class="rf-item rf-item--plot"><a href="images/research/t2-submarine-ts-optix.jpg" target="_blank" rel="noopener"><img src="images/research/t2-submarine-ts-optix-sm.webp" alt="Enlarge figure: outer and inner acoustic surface meshes of a benchmark underwater hull for target strength analysis" width="640" height="480" loading="lazy"></a><figcaption><b>Double-hull acoustic mesh for TS &amp; absorber modeling</b></figcaption></figure>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- 03.3 Radar Cross Section & Hit-Point Survivability (RCS) -->
+      <div class="sub-track" id="rcs">
+        <article class="ph ph-3">
+          <div class="ph-text">
+            <div class="ph-head"><span class="sub-num">03.3 · RCS</span></div>
+            <h3 class="sub-title">Radar Cross Section &amp; Hit-Point Survivability</h3>
+            <p class="ph-ko" lang="ko">레이더 반사면적(RCS) · 피격점 예측 및 생존성</p>
+            <p class="th-lead">Linking electromagnetic scattering distributions of surface ships and modular radar reflectors to radar-homing missile aim-point estimation and survivability assessment.</p>
+            <ul class="th-focus">
+              <li>Equivalent scattering center (ESC) modeling and neural-network 3D aim-point prediction (0.95–1.8 m accuracy) for anti-ship missile hit-distribution analysis</li>
+              <li>2&times;2 modular panel-type radar reflector design and compact antenna test range (CATR) anechoic chamber RCS measurement</li>
+              <li>Simplified RCS evaluation methods for small leisure vessels and naval surface survivability scenarios</li>
+            </ul>
+            <div class="tag-row"><span class="tag">RCS</span><span class="tag">scattering center (ESC)</span><span class="tag">hit-point estimation</span><span class="tag">CATR chamber</span></div>
+          </div>
+          <div class="ph-media rf">
+            <figure class="rf-hero"><a href="images/research/sig-catr-chamber.jpg" target="_blank" rel="noopener"><img src="images/research/sig-catr-chamber-lg.webp" alt="Enlarge figure: 2x2 modular panel-type radar reflector mounted inside an anechoic chamber for compact antenna test range RCS measurement" width="1200" height="800" loading="lazy"></a><figcaption><b>2&times;2 modular panel-type radar reflector in an anechoic CATR chamber</b></figcaption></figure>
+            <div class="rf-row rf-row--2">
+              <figure class="rf-item"><a href="images/research/t3-hero-rcs-hotspots.jpg" target="_blank" rel="noopener"><img src="images/research/t3-hero-rcs-hotspots.jpg" alt="Enlarge figure: triangulated surface hull model showing electromagnetic equivalent scattering centers" width="640" height="427" loading="lazy"></a><figcaption><b>Equivalent scattering centers (ESC) on a surface hull</b></figcaption></figure>
+              <figure class="rf-item rf-item--plot"><a href="images/research/t3-hero-esc-aimpoint.jpg" target="_blank" rel="noopener"><img src="images/research/t3-hero-esc-aimpoint-sm.webp" alt="Enlarge figure: aim-point estimation error and 95 percent confidence regions across range for RCS survivability" width="640" height="427" loading="lazy"></a><figcaption><b>RCS aim-point &amp; hit-distribution analysis</b></figcaption></figure>
+            </div>
+          </div>
+        </article>
+        <div class="ph-diagrams">
+          <div class="cp-figure" data-figure="ts-signature">
+            <p class="cpf-fallback">Target strength (TS) and RCS survivability pipeline: incident active sonar or radar waves interact with hull geometry and absorbing coatings, resolved via OptiX GPU ray-shooting, small-tank cumulative energy tests, and electromagnetic scattering hit-point models.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. Digital Twin & Unmanned Systems (USV · UGV) -->
+  <section class="section section-tint th" id="digital-twin">
+    <div class="wrap">
+      <article class="ph ph-4 ph-flip">
+        <div class="ph-text">
+          <div class="ph-head"><span class="ph-num">04</span></div>
+          <h2 class="th-title">Digital Twin &amp; Unmanned Systems</h2>
+          <p class="ph-ko" lang="ko">디지털 트윈 · 무인체계 (USV · UGV)</p>
+          <p class="th-lead">Keeping physical unmanned marine and ground vehicles synchronized with real-time 3D virtual twins—bridging RTK sensing, physics-filtered autonomous control, and experimental sim-to-real calibration.</p>
+          <ul class="th-focus">
+            <li>Bidirectional Unity–ROS2 digital twin for an RTK centimeter-grade, four-thruster catamaran USV with live state mirroring, obstacle avoidance, and shore teleoperation</li>
+            <li>Vision-Language-Action (VLA) coupled with MMG hydrodynamic physics filters for safe autonomous berthing (NRF 2026–2029)</li>
+            <li>Four-stage naval unmanned-system digital twin architecture (visualization &rarr; simulation &rarr; bidirectional sync &rarr; autonomous operation)</li>
+            <li>Mecanum-wheel UGV digital twin with ArUco optical-tracking calibration (M0 &rarr; M1 &rarr; M2, trajectory RMSE 14.7 mm &rarr; 2.8 mm) and MuJoCo–ROS2 validation</li>
+          </ul>
+          <div class="tag-row"><span class="tag">Unity-ROS2</span><span class="tag">VLA + MMG</span><span class="tag">naval DT</span><span class="tag">UGV calibration</span><span class="tag">MuJoCo-ROS2</span></div>
+        </div>
         <div class="ph-media rf">
-          <figure class="rf-hero"><a href="images/research/t4-hero-cylinder-collapse.jpg" target="_blank" rel="noopener"><img src="images/research/t4-hero-cylinder-collapse-lg.webp" alt="Enlarge figure: cylinder folded inward along its length in a finite element simulation" width="1280" height="853" loading="lazy"></a><figcaption><b>Collapse mode of an optimized cylinder under hydrostatic pressure</b></figcaption></figure>
+          <figure class="rf-hero"><a href="images/research/cover-05-digital-twin.jpg" target="_blank" rel="noopener"><img src="images/research/cover-05-digital-twin-lg.webp" alt="Enlarge figure: remote steering of an unmanned boat on open water (left) and a Unity-ROS virtual vessel simulation (right)" width="1200" height="800" loading="lazy"></a><figcaption><b>Open-water USV teleoperation &amp; Unity–ROS2 virtual vessel simulation</b></figcaption></figure>
           <div class="rf-row">
-            <figure class="rf-item"><a href="images/research/t4-dome-buckling.jpg" target="_blank" rel="noopener"><img src="images/research/t4-dome-buckling-sm.webp" alt="Enlarge figure: buckling shapes of a dome, seen from above and from the side" width="640" height="480" loading="lazy"></a><figcaption><b>Buckling of a torispherical dome under external pressure</b></figcaption></figure>
-            <figure class="rf-item"><a href="images/trajectory/p3-mujoco.webp" target="_blank" rel="noopener" data-still="images/trajectory/p3-mujoco.jpg"><img src="images/trajectory/p3-mujoco.jpg" alt="Play animation: digital-twin simulation scene with a vehicle among coloured obstacles" width="437" height="348" loading="lazy"></a><figcaption><b>MuJoCo-ROS2 digital-twin simulation</b><span class="rf-hint">Open to play</span></figcaption></figure>
-            <figure class="rf-item"><a href="images/research/t4-pinn-architecture.jpg" target="_blank" rel="noopener"><img src="images/research/t4-pinn-architecture-sm.webp" alt="Enlarge figure: diagram of a neural network trained with data, geometry and buckling-limit losses" width="640" height="480" loading="lazy"></a><figcaption><b>PINN with physics-based loss terms</b></figcaption></figure>
+            <figure class="rf-item"><a href="images/research/dt-unity-usv.webp" target="_blank" rel="noopener" data-still="images/research/dt-unity-usv.jpg"><img src="images/research/dt-unity-usv.jpg" alt="Play animation: Unity-ROS real-time unmanned surface vessel digital twin operating along a waterway" width="560" height="350" loading="lazy"></a><figcaption><b>Unity–ROS2 USV digital twin</b><span class="rf-hint">Open to play</span></figcaption></figure>
+            <figure class="rf-item"><a href="images/research/dt-ugv-twin.jpg" target="_blank" rel="noopener"><img src="images/research/dt-ugv-twin-sm.webp" alt="Enlarge figure: physical Mecanum-wheel unmanned ground vehicle alongside its calibrated 3D virtual digital twin" width="640" height="400" loading="lazy"></a><figcaption><b>ArUco-calibrated UGV digital twin</b></figcaption></figure>
+            <figure class="rf-item"><a href="images/trajectory/p3-mujoco.webp" target="_blank" rel="noopener" data-still="images/trajectory/p3-mujoco.jpg"><img src="images/trajectory/p3-mujoco.jpg" alt="Play animation: MuJoCo-ROS2 digital-twin simulation scene with a vehicle navigating among obstacles" width="437" height="348" loading="lazy"></a><figcaption><b>MuJoCo–ROS2 digital-twin sim</b><span class="rf-hint">Open to play</span></figcaption></figure>
           </div>
         </div>
       </article>
-      <div class="th-out ph-3">
-        <div><h3>Papers <span data-thrust-count="papers:ai-twin"></span></h3><ol class="th-list" data-thrust-papers="ai-twin" data-limit="4"></ol><a class="th-more" href="publications.html?thrust=ai-twin">All papers in this thrust &rarr;</a></div>
-        <div><h3>Projects <span data-thrust-count="projects:ai-twin"></span></h3><ul class="th-list" data-thrust-projects="ai-twin" data-limit="4"></ul><a class="th-more" href="projects.html?thrust=ai-twin">All projects in this thrust &rarr;</a></div>
+      <div class="ph-diagrams">
+        <div class="cp-figure" data-figure="dt-loop">
+          <p class="cpf-fallback">Unmanned Vessel Digital Twin: bidirectional loop linking physical vessel sensors and shore helm via Unity-ROS2 / ROS2 telemetry with 3D digital-twin simulation (Unity-ROS2 &amp; MuJoCo-ROS2) and remote control.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects & Publications CTA -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head section-head--row">
+        <div>
+          <h2>Explore Projects &amp; Publications</h2>
+          <p class="lead">Browse our full record of funded R&amp;D projects, journal papers, patents, technology transfers, and conference proceedings.</p>
+        </div>
+        <div class="hero-actions">
+          <a href="projects.html" class="btn">All Projects &rarr;</a>
+          <a href="publications.html" class="btn btn-ghost">All Publications &rarr;</a>
+        </div>
       </div>
     </div>
   </section>
@@ -181,8 +326,7 @@
     </div>
   </footer>
 
-  <script src="data/publications.js"></script>
-  <script src="data/projects.js"></script>
-  <script src="js/main.js?v=20261227a"></script>
+  <script src="js/figures.js?v=20261231b"></script>
+  <script src="js/main.js?v=20261231b"></script>
 </body>
 </html>

@@ -6,10 +6,15 @@
   <title>ACPS Lab 사이버물리시스템 연구실 | Changwon National University</title>
   <meta name="description" content="국립창원대학교 인공지능디펜스공학과 박성주 교수 사이버물리시스템 연구실(ACPS Lab). Advanced Cyber-Physical Systems Laboratory led by Prof. Sung-Ju Park, Changwon National University: physical testing, simulation and physics-informed AI coupled into digital twins for marine and mechanical systems.">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"></noscript>
   <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript>
   <script>(function(){try{var t=localStorage.getItem('acps-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-  <link rel="stylesheet" href="css/style.css?v=20261228a">
+  <link rel="stylesheet" href="css/style.css?v=20261231b">
+  <link rel="stylesheet" href="css/figures.css?v=20261231b">
   <!-- Link previews (KakaoTalk, Slack, social media) -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ACPS Lab">
@@ -121,17 +126,17 @@
       <div class="hero-lab">
         <div>
           <p class="hero-eyebrow">Department of Artificial Intelligence &amp; Defense Engineering&nbsp;&middot; Changwon National University</p>
-          <h1>Advanced Cyber-Physical Systems Laboratory</h1>
+          <h1>Advanced <span class="nowrap">Cyber-Physical</span> Systems Laboratory</h1>
           <p class="hero-ko" lang="ko">사이버물리시스템 연구실</p>
           <p class="hero-lede">We turn cyber-physical research into engineering practice, coupling physical testing, simulation and AI into digital twins for marine and mechanical systems.</p>
           <div class="hero-actions">
-            <a href="research.html" class="btn btn-teal">Our research</a>
-            <a href="contact.html#apply" class="btn btn-ghost">How to apply</a>
+            <a href="research.html" class="btn btn-teal">Explore Research</a>
+            <a href="contact.html#apply" class="btn btn-ghost">Join the Lab</a>
           </div>
         </div>
         <figure class="hero-figure">
-          <img src="images/research/t4-cylinder-test-vs-fe-lg.webp" alt="Stiffened cylinder specimen with the buckled area circled, next to its finite element result" width="1200" height="900" fetchpriority="high">
-          <figcaption>Stiffened cylinder: test (left) and simulation (right)</figcaption>
+          <img src="images/hero-acps-lg.webp?v=20261231c" srcset="images/hero-acps-sm.webp?v=20261231c 640w, images/hero-acps-lg.webp?v=20261231c 1200w" sizes="(max-width: 47.5em) 92vw, 440px" alt="Four-panel research showcase of ACPS Lab: nonlinear ductile fracture finite element analysis, physics-informed neural network structural optimization, NVIDIA OptiX GPU target strength ray-shooting, and Unity-ROS2 virtual vessel digital twin" width="1200" height="900" fetchpriority="high">
+          <figcaption>Nonlinear fracture FEA, physics-informed AI optimization, GPU acoustic ray-shooting, and Unity–ROS2 digital twins</figcaption>
         </figure>
       </div>
     </div>
@@ -165,47 +170,50 @@
             The work has produced <span data-count="transfers"></span> technology transfers and <span data-count="patents"></span> patent applications.
           </p>
         </div>
-        <div class="lab-statement-box">
-          <div class="lab-statement-title">How the work connects</div>
-          <p><strong>Sense.</strong> Material tests, water-tank acoustics and field sensors capture what the physical system actually does.</p>
-          <p><strong>Model.</strong> Finite element, structural-acoustic and ray-tracing simulations turn those data into validated physics models.</p>
-          <p><strong>Learn.</strong> Physics-informed neural networks compress the models into surrogates fast enough for design decisions.</p>
-          <p><strong>Twin.</strong> Digital twins close the loop, feeding live data back to monitor, control and operate marine systems.</p>
+        <div class="cp-figure" data-figure="cp-loop">
+          <p class="cpf-fallback">ACPS Lab closed-loop workflow connecting four stages: 01 Sense (physical tests and field sensors) &rarr; 02 Model (validated finite element and acoustic simulations) &rarr; 03 Learn (physics-informed neural surrogates) &rarr; 04 Twin (live digital twins feeding back into operations).</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Research thrusts -->
+  <!-- Core Research Areas -->
   <section class="section section-tint">
     <div class="wrap">
       <div class="section-head section-head--row">
         <div>
-          <h2>Three research thrusts, one loop</h2>
+          <h2>Core Research Areas</h2>
         </div>
         <a href="research.html" class="btn btn-ghost btn-sm">All research &rarr;</a>
       </div>
-      <div class="pc-list">
-        <a class="card thrust-card" href="research.html#structures">
-          <div class="fac-photo"><img src="images/research/t1-hero-punched-plate-sm.webp" alt="" width="640" height="427" loading="lazy"></div>
-          <span class="thrust-num">01</span>
-          <h3>Structural integrity under extreme conditions</h3>
-          <p lang="ko">극한 환경 구조 건전성 평가</p>
-          <div class="tag-row"><span class="tag">ductile fracture</span><span class="tag">nonlinear FEA</span><span class="tag">cryogenic</span><span class="tag">hydrogen embrittlement</span></div>
+      <div class="area-grid">
+        <a class="card area-card" href="research.html#fracture">
+          <div class="fac-photo"><img src="images/research/cover-01-structures-sm.webp" alt="" width="640" height="427" loading="lazy"></div>
+          <span class="area-num">01</span>
+          <h3>Ductile Fracture &amp; Damage Assessment</h3>
+          <p lang="ko">연성 파단 · 손상 평가</p>
+          <div class="tag-row"><span class="tag">ductile fracture</span><span class="tag">3D locus</span><span class="tag">cryogenic &amp; H<sub>2</sub></span><span class="tag">collision &amp; SMR</span></div>
         </a>
-        <a class="card thrust-card" href="research.html#acoustics">
-          <div class="fac-photo"><img src="images/research/t2-water-tank-test-sm.webp" alt="" width="640" height="480" loading="lazy" class="fig-bottom"></div>
-          <span class="thrust-num">02</span>
-          <h3>Underwater acoustics and signature control</h3>
-          <p lang="ko">수중 음향 및 함정 신호 제어</p>
-          <div class="tag-row"><span class="tag">target strength</span><span class="tag">URN</span><span class="tag">bubble layer</span><span class="tag">resilient mount</span></div>
+        <a class="card area-card" href="research.html#ai-design">
+          <div class="fac-photo"><img src="images/research/cover-04-pinn-sm.webp" alt="" width="640" height="427" loading="lazy"></div>
+          <span class="area-num">02</span>
+          <h3>Structural Optimization &amp; Physics-Informed AI</h3>
+          <p lang="ko">구조 최적설계 &amp; 물리정보 AI</p>
+          <div class="tag-row"><span class="tag">PINN / DINN</span><span class="tag">NARX &amp; PGNN</span><span class="tag">optimal design</span><span class="tag">offshore structures</span></div>
         </a>
-        <a class="card thrust-card" href="research.html#ai-twin">
-          <div class="fac-photo"><img src="images/research/t4-hero-cylinder-collapse-sm.webp" alt="" width="640" height="427" loading="lazy"></div>
-          <span class="thrust-num">03</span>
-          <h3>Physics-informed AI and digital twins</h3>
-          <p lang="ko">물리정보 AI 및 디지털 트윈</p>
-          <div class="tag-row"><span class="tag">PINN</span><span class="tag">DNN</span><span class="tag">digital twin</span><span class="tag">unmanned vessels</span></div>
+        <a class="card area-card" href="research.html#survivability">
+          <div class="fac-photo"><img src="images/research/cover-03-signature-sm.webp" alt="" width="640" height="427" loading="lazy"></div>
+          <span class="area-num">03</span>
+          <h3>Integrated Survivability (URN &middot; TS &middot; RCS)</h3>
+          <p lang="ko">통합생존성 (수중방사소음 · 표적강도 · 레이더 피격점)</p>
+          <div class="tag-row"><span class="tag">URN &amp; bubbles</span><span class="tag">OptiX TS</span><span class="tag">10-layer absorber</span><span class="tag">RCS &amp; CATR</span></div>
+        </a>
+        <a class="card area-card" href="research.html#digital-twin">
+          <div class="fac-photo"><img src="images/research/cover-05-digital-twin-sm.webp" alt="" width="640" height="427" loading="lazy"></div>
+          <span class="area-num">04</span>
+          <h3>Digital Twin &amp; Unmanned Systems</h3>
+          <p lang="ko">디지털 트윈 · 무인체계 (USV · UGV)</p>
+          <div class="tag-row"><span class="tag">Unity-ROS2</span><span class="tag">VLA + MMG</span><span class="tag">UGV calibration</span><span class="tag">naval DT</span></div>
         </a>
       </div>
     </div>
@@ -292,6 +300,7 @@
   <script src="data/news.js"></script>
   <script src="data/publications.js"></script>
   <script src="data/projects.js"></script>
-  <script src="js/main.js?v=20261227a"></script>
+  <script src="js/figures.js?v=20261231b"></script>
+  <script src="js/main.js?v=20261231b"></script>
 </body>
 </html>

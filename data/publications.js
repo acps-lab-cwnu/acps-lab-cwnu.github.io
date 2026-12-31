@@ -6,7 +6,7 @@ window.PUBLICATIONS = {
       "authors": "Kim K, Park SJ*, Jeong CL, Park SH*",
       "title": "Extending a Simplified Overpressure Formula with a Physics-Guided Neural Network for a Scaled Compressed-Water Launch Tube",
       "venue": "Eng",
-      "index": "Scopus",
+      "index": "ESCI",
       "doi": "10.3390/eng0004726927",
       "url": "https://www.mdpi.com/2673-4117/8/1/11",
       "thrust": "ai-twin"
@@ -154,7 +154,7 @@ window.PUBLICATIONS = {
       "authors": "Kim SJ, Park SJ*",
       "title": "Riser Configuration Design for a 15-MW Floating Offshore Wind Turbine Integrated with a Green Hydrogen Facility",
       "venue": "Journal of Ocean Engineering and Technology",
-      "index": "Scopus",
+      "index": "ESCI",
       "doi": "10.26748/KSOE.2024.048",
       "thrust": "structures"
     },
@@ -190,7 +190,7 @@ window.PUBLICATIONS = {
       "authors": "Kim K, Park SJ, Lee K, Cho DS*",
       "title": "Submarine Bistatic Target Strength Analysis based on Bistatic-to-monostatic Conversion",
       "venue": "The Journal of the Acoustical Society of Korea",
-      "index": "Scopus",
+      "index": "ESCI",
       "doi": "10.7776/ASK.2024.43.1.138",
       "thrust": "acoustics"
     },
@@ -226,7 +226,7 @@ window.PUBLICATIONS = {
       "authors": "Park SJ, Kim K*, Park C, Lee J, Lee K, Lee C",
       "title": "Numerical analysis of acoustic radiation efficiency of plate structures with air bubble layers",
       "venue": "The Journal of the Acoustical Society of Korea",
-      "index": "Scopus",
+      "index": "ESCI",
       "doi": "10.7776/ASK.2023.42.3.227",
       "thrust": "acoustics"
     },

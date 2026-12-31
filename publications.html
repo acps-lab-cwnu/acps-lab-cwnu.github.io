@@ -4,17 +4,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Publications 논문 | ACPS Lab, Changwon National University</title>
-  <meta name="description" content="사이버물리시스템 연구실(ACPS Lab)의 논문, 학회 발표, 특허, 기술이전 목록. Journal papers (SCIE, Scopus, KCI), patents, technology transfers, books and conference papers of Prof. Sung-Ju Park and the ACPS Lab.">
+  <meta name="description" content="사이버물리시스템 연구실(ACPS Lab)의 논문, 학회 발표, 특허, 기술이전 목록. Journal papers (SCIE, ESCI, Scopus, KCI), patents, technology transfers, books and conference papers of Prof. Sung-Ju Park and the ACPS Lab.">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"></noscript>
   <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript>
   <script>(function(){try{var t=localStorage.getItem('acps-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-  <link rel="stylesheet" href="css/style.css?v=20261228a">
+  <link rel="stylesheet" href="css/style.css?v=20261231b">
   <!-- Link previews (KakaoTalk, Slack, social media) -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ACPS Lab">
   <meta property="og:title" content="Publications 논문 | ACPS Lab, Changwon National University">
-  <meta property="og:description" content="사이버물리시스템 연구실(ACPS Lab)의 논문, 학회 발표, 특허, 기술이전 목록. Journal papers (SCIE, Scopus, KCI), patents, technology transfers, books and conference papers of Prof. Sung-Ju Park and the ACPS Lab.">
+  <meta property="og:description" content="사이버물리시스템 연구실(ACPS Lab)의 논문, 학회 발표, 특허, 기술이전 목록. Journal papers (SCIE, ESCI, Scopus, KCI), patents, technology transfers, books and conference papers of Prof. Sung-Ju Park and the ACPS Lab.">
   <meta property="og:url" content="https://acps-lab-cwnu.github.io/publications.html">
   <link rel="canonical" href="https://acps-lab-cwnu.github.io/publications.html">
   <meta property="og:image" content="https://acps-lab-cwnu.github.io/images/og-image.png?v=20261219a">
@@ -58,9 +62,9 @@
     <div class="wrap">
       <h1>Publications</h1>
       <p class="lead">
-        Journal papers (SCIE, Scopus, KCI) by year, followed by patents, technology transfers, books and conference papers. Paper titles link to the publisher via DOI.
+        Journal papers (SCIE, ESCI, Scopus, KCI) by year, followed by patents, technology transfers, books and conference papers. Paper titles link to the publisher via DOI.
       </p>
-      <p class="pub-legend"><strong><span data-count="journal"></span> journal papers</strong>: <span data-count="scie"></span> SCIE, <span data-count="scopus"></span> Scopus, <span data-count="kci"></span> KCI. <strong>Park SJ</strong> in bold, * corresponding author.</p>
+      <p class="pub-legend"><strong><span data-count="journal"></span> journal papers</strong>: <span data-count="scie"></span> SCIE, <span data-count="esci"></span> ESCI, <span data-count="scopus"></span> Scopus, <span data-count="kci"></span> KCI. <strong>Park SJ</strong> in bold, * corresponding author.</p>
       <div class="scholar-links">
         <a href="https://scholar.google.com/citations?user=t3eiesQAAAAJ" target="_blank" rel="noopener" class="scholar-badge">Google Scholar</a>
         <a href="https://orcid.org/0000-0002-7129-8567" target="_blank" rel="noopener" class="scholar-badge">ORCID 0000-0002-7129-8567</a>
@@ -71,16 +75,20 @@
   <!-- Main Content -->
   <section class="section">
     <div class="wrap">
-      <!-- Topic links and search -->
-      <div class="list-tools">
-        <nav class="jump" id="thrust-nav" aria-label="Research topic"><a href="publications.html#thrust-nav" aria-current="true">All topics</a><a href="publications.html?thrust=structures#thrust-nav">Structures</a><a href="publications.html?thrust=acoustics#thrust-nav">Acoustics</a><a href="publications.html?thrust=ai-twin#thrust-nav">AI and digital twins</a></nav>
+      <!-- Type/index filter and search -->
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">All (<span data-count="pub-all"></span>)</button>
+        <button class="filter-btn" data-filter="journal">Journal (<span data-count="journal"></span>)</button>
+        <button class="filter-btn" data-filter="scie">SCIE (<span data-count="scie"></span>)</button>
+        <button class="filter-btn" data-filter="esci">ESCI (<span data-count="esci"></span>)</button>
+        <button class="filter-btn" data-filter="conference">Conferences (<span data-count="conferences"></span>)</button>
+        <button class="filter-btn" data-filter="ip">Patents, Transfers &amp; Books (<span data-count="pub-ip"></span>)</button>
         <div class="search-box">
           <label class="sr-only" for="pub-search">Search publications</label>
           <input type="search" id="pub-search" class="search-input" placeholder="Title, author, journal or year">
         </div>
       </div>
       <p class="result-line"><span id="result-count" role="status"></span> <button type="button" id="result-clear" hidden>Clear</button></p>
-      <div class="thrust-note" id="thrust-note" hidden></div>
       <noscript><p>This list needs JavaScript. See the full list on <a href="https://scholar.google.com/citations?user=t3eiesQAAAAJ">Google Scholar</a> or <a href="https://orcid.org/0000-0002-7129-8567">ORCID</a>. <span lang="ko">논문 목록은 Google Scholar나 ORCID에서 볼 수 있습니다.</span></p></noscript>
       <nav class="jump jump--links" id="pub-jump" aria-label="Publication types"></nav>
       <div class="pub-list" id="pub-list"></div>
@@ -118,6 +126,6 @@
   </footer>
 
   <script src="data/publications.js"></script>
-  <script src="js/main.js?v=20261227a"></script>
+  <script src="js/main.js?v=20261231b"></script>
 </body>
 </html>

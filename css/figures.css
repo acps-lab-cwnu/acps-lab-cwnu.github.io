@@ -1,0 +1,806 @@
+/* ==========================================================================
+   Advanced Cyber-Physical Systems Laboratory (ACPS Lab)
+   Coded Research & Architecture Figures (js/figures.js)
+   ========================================================================== */
+
+.cp-figure {
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  box-shadow: none;
+  padding: 1.25rem 1.35rem;
+  color: var(--ink);
+  min-width: 0;
+  max-width: 100%;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.cp-figure *,
+.cp-figure *::before,
+.cp-figure *::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+/* Header & interactive controls */
+.cpf-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.cpf-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.cpf-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+
+.cpf-title {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.cpf-sub {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+}
+
+.cpf-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.cpf-tab,
+.cpf-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 36px;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--rule);
+  background: var(--bg-soft);
+  color: var(--ink-soft);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.cpf-tab:hover,
+.cpf-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--bg-inset);
+}
+
+.cpf-tab[aria-selected="true"],
+.cpf-toggle[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.cpf-tab:focus-visible,
+.cpf-toggle:focus-visible,
+.cpf-stage-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Shared badges & chips inside figures */
+.cpf-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.3;
+  background: var(--bg-inset);
+  color: var(--ink-soft);
+  border: 1px solid var(--rule);
+}
+
+.cpf-chip--accent {
+  background: var(--b-navy-bg);
+  color: var(--b-navy-ink);
+  border-color: var(--b-navy-line);
+}
+
+.cpf-chip--teal {
+  background: var(--b-teal-bg);
+  color: var(--b-teal-ink);
+  border-color: var(--b-teal-line);
+}
+
+.cpf-mono {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+/* --------------------------------------------------------------------------
+   1. CP-LOOP (index.html right column ~520px desktop, 375px mobile)
+   -------------------------------------------------------------------------- */
+.cpf-loop-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-bottom: 0.75rem;
+}
+
+.cpf-stage-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 0.3rem;
+  width: 100%;
+  padding: 0.75rem 0.85rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--rule);
+  background: var(--bg-soft);
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.cpf-stage-btn:hover {
+  border-color: var(--accent);
+  background: var(--bg-inset);
+}
+
+.cpf-stage-btn[aria-selected="true"] {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.cpf-stage-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 0.4rem;
+}
+
+.cpf-stage-num {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--teal);
+}
+
+.cpf-stage-btn[aria-selected="true"] .cpf-stage-num {
+  color: var(--accent);
+}
+
+.cpf-stage-arrow {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: var(--ink-faint);
+}
+
+.cpf-stage-btn[aria-selected="true"] .cpf-stage-arrow {
+  color: var(--accent);
+}
+
+.cpf-stage-name {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.cpf-stage-brief {
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+  line-height: 1.4;
+}
+
+.cpf-loop-cycle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem 0.5rem;
+  padding: 0.5rem 0.75rem;
+  margin-bottom: 0.85rem;
+  border-radius: 6px;
+  background: var(--bg-inset);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.cpf-loop-cycle-step {
+  color: var(--ink-soft);
+}
+
+.cpf-loop-cycle-step.is-active {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.cpf-detail-panel {
+  border-radius: var(--radius);
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--accent);
+  background: var(--bg-soft);
+  padding: 0.9rem 1rem;
+}
+
+.cpf-detail-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  margin-bottom: 0.65rem;
+}
+
+.cpf-detail-title {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.cpf-io-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.cpf-io-col {
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 0.55rem 0.65rem;
+}
+
+.cpf-io-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 0.2rem;
+}
+
+.cpf-io-text {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+  line-height: 1.45;
+}
+
+/* --------------------------------------------------------------------------
+   2. FRACTURE PIPELINE, 3A. URN CONTROL & 3B. TS/RCS SIGNATURE (.ph-diagrams)
+   -------------------------------------------------------------------------- */
+.cpf-flow {
+  display: flex;
+  align-items: stretch;
+  gap: 0.5rem;
+}
+
+.cpf-node {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--rule);
+  background: var(--bg-soft);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.cpf-node--highlight {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+}
+
+.cpf-node--teal {
+  border-color: var(--teal);
+  background: var(--teal-bg);
+}
+
+.cpf-node-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.cpf-node-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: var(--b-navy-bg);
+  color: var(--b-navy-ink);
+  flex-shrink: 0;
+}
+
+.cpf-node--teal .cpf-node-icon {
+  background: var(--b-teal-bg);
+  color: var(--b-teal-ink);
+}
+
+.cpf-node-step {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.cpf-node-title {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.cpf-node-desc {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+
+.cpf-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: auto;
+  padding-top: 0.25rem;
+}
+
+.cpf-conn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  color: var(--ink-faint);
+  padding: 0 0.1rem;
+}
+
+.cpf-conn svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+.cpf-conn-h {
+  display: flex;
+}
+
+.cpf-conn-v {
+  display: none;
+}
+
+.cpf-node--highlight .cpf-node-step,
+.cpf-node--teal .cpf-node-step {
+  color: var(--ink-soft);
+}
+
+.cpf-footnote {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-top: 0.85rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 6px;
+  background: var(--bg-soft);
+  border: 1px solid var(--rule);
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+}
+
+.cpf-footnote strong {
+  color: var(--ink);
+}
+
+/* --------------------------------------------------------------------------
+   4. PINN ARCHITECTURE (full-width .ph-diagrams)
+   -------------------------------------------------------------------------- */
+.cpf-pinn-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.cpf-pinn-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.15fr) auto minmax(0, 1fr);
+  align-items: stretch;
+  gap: 0.45rem;
+}
+
+.cpf-pinn-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.3rem;
+  padding: 0.7rem 0.75rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--rule);
+  background: var(--bg-soft);
+}
+
+.cpf-pinn-box--nn {
+  align-items: center;
+  text-align: center;
+  border-color: var(--b-navy-line);
+  background: var(--bg);
+}
+
+.cpf-nn-svg {
+  width: 100%;
+  max-width: 120px;
+  height: 54px;
+  display: block;
+}
+
+.cpf-pinn-box-title {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.cpf-pinn-box-sub {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+  line-height: 1.4;
+}
+
+.cpf-loss-card {
+  border-radius: var(--radius);
+  border: 1px solid var(--rule);
+  background: var(--bg-soft);
+  padding: 0.8rem 0.95rem;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cpf-loss-card.is-highlighted {
+  border-color: var(--teal);
+  background: var(--teal-bg);
+  box-shadow: inset 0 0 0 1px var(--teal);
+}
+
+.cpf-loss-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.cpf-loss-title {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.cpf-loss-eq {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.5rem 0.65rem;
+  border-radius: var(--radius);
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink);
+  margin-bottom: 0.55rem;
+}
+
+.cpf-loss-term {
+  display: inline-block;
+  padding: 0.14rem 0.42rem;
+  border-radius: var(--radius);
+  background: var(--bg-inset);
+  color: var(--ink);
+}
+
+.cpf-loss-card.is-highlighted .cpf-loss-term--physics {
+  background: var(--b-teal-bg);
+  color: var(--b-teal-ink);
+  font-weight: 700;
+}
+
+.cpf-loss-breakdown {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.cpf-loss-item {
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 0.45rem 0.55rem;
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+  line-height: 1.4;
+}
+
+.cpf-loss-item strong {
+  display: block;
+  color: var(--ink);
+  margin-bottom: 0.1rem;
+}
+
+.cpf-loss-card.is-highlighted .cpf-loss-item--physics {
+  border-color: var(--b-teal-line);
+}
+
+.cpf-pinn-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+}
+
+.cpf-feedback-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--teal);
+}
+
+.cpf-opt-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.75rem;
+  border-radius: 6px;
+  background: var(--b-navy-bg);
+  color: var(--b-navy-ink);
+  border: 1px solid var(--b-navy-line);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   5. DIGITAL TWIN LOOP (full-width .ph-diagrams)
+   -------------------------------------------------------------------------- */
+.cpf-dt-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-bottom: 0.75rem;
+}
+
+.cpf-dt-node {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 0.35rem;
+  padding: 0.8rem 0.85rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--rule);
+  background: var(--bg-soft);
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.cpf-dt-node:hover {
+  border-color: var(--teal);
+  background: var(--bg-inset);
+}
+
+.cpf-dt-node[aria-selected="true"] {
+  border-color: var(--teal);
+  background: var(--teal-bg);
+  box-shadow: inset 0 0 0 1px var(--teal);
+}
+
+.cpf-dt-node:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.cpf-dt-node-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  width: 100%;
+}
+
+.cpf-dt-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--teal);
+}
+
+.cpf-dt-node-title {
+  display: block;
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.cpf-dt-node-sub {
+  display: block;
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+  line-height: 1.4;
+}
+
+.cpf-dt-bridge {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 0.75rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--teal);
+  background: var(--bg-soft);
+}
+
+.cpf-dt-bridge-main {
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+  line-height: 1.45;
+}
+
+.cpf-dt-bridge-main strong {
+  color: var(--ink);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive adjustments (tablets, narrow 2-col cards, 375px phones)
+   -------------------------------------------------------------------------- */
+@media (max-width: 60em) {
+  .cpf-flow {
+    flex-direction: column;
+  }
+  .cpf-flow .cpf-conn-h {
+    display: none;
+  }
+  .cpf-flow .cpf-conn-v {
+    display: flex;
+  }
+}
+
+@media (max-width: 40em) {
+  .cp-figure {
+    padding: 1rem;
+  }
+  .cpf-tab,
+  .cpf-toggle {
+    min-height: 44px;
+  }
+  .cpf-loop-grid,
+  .cpf-io-grid,
+  .cpf-dt-grid,
+  .cpf-loss-breakdown {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cpf-pinn-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cpf-pinn-row .cpf-conn-h {
+    display: none;
+  }
+  .cpf-pinn-row .cpf-conn-v {
+    display: flex;
+  }
+}
+
+/* Dual dark-mode polish matching css/style.css */
+:root[data-theme="dark"] .cp-figure {
+  background: var(--bg-soft);
+}
+:root[data-theme="dark"] .cpf-stage-btn,
+:root[data-theme="dark"] .cpf-node,
+:root[data-theme="dark"] .cpf-pinn-box,
+:root[data-theme="dark"] .cpf-loss-card,
+:root[data-theme="dark"] .cpf-dt-node,
+:root[data-theme="dark"] .cpf-detail-panel,
+:root[data-theme="dark"] .cpf-footnote,
+:root[data-theme="dark"] .cpf-dt-bridge {
+  background: var(--bg);
+}
+:root[data-theme="dark"] .cpf-stage-btn[aria-selected="true"],
+:root[data-theme="dark"] .cpf-node--highlight {
+  background: var(--accent-bg);
+}
+:root[data-theme="dark"] .cpf-stage-btn[aria-selected="true"] .cpf-stage-num {
+  color: var(--b-navy-ink);
+}
+:root[data-theme="dark"] .cpf-node--teal,
+:root[data-theme="dark"] .cpf-loss-card.is-highlighted,
+:root[data-theme="dark"] .cpf-dt-node[aria-selected="true"] {
+  background: var(--teal-bg);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .cp-figure {
+    background: var(--bg-soft);
+  }
+  :root:not([data-theme="light"]) .cpf-stage-btn,
+  :root:not([data-theme="light"]) .cpf-node,
+  :root:not([data-theme="light"]) .cpf-pinn-box,
+  :root:not([data-theme="light"]) .cpf-loss-card,
+  :root:not([data-theme="light"]) .cpf-dt-node,
+  :root:not([data-theme="light"]) .cpf-detail-panel,
+  :root:not([data-theme="light"]) .cpf-footnote,
+  :root:not([data-theme="light"]) .cpf-dt-bridge {
+    background: var(--bg);
+  }
+  :root:not([data-theme="light"]) .cpf-stage-btn[aria-selected="true"],
+  :root:not([data-theme="light"]) .cpf-node--highlight {
+    background: var(--accent-bg);
+  }
+  :root:not([data-theme="light"]) .cpf-stage-btn[aria-selected="true"] .cpf-stage-num {
+    color: var(--b-navy-ink);
+  }
+  :root:not([data-theme="light"]) .cpf-node--teal,
+  :root:not([data-theme="light"]) .cpf-loss-card.is-highlighted,
+  :root:not([data-theme="light"]) .cpf-dt-node[aria-selected="true"] {
+    background: var(--teal-bg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cp-figure *,
+  .cp-figure *::before,
+  .cp-figure *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

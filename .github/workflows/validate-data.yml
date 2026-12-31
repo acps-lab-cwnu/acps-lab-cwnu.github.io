@@ -23,7 +23,7 @@ jobs:
               if (!thrusts.includes(p.thrust)) bad.push("thrust 값: " + p.title);
               if (!p.title || !p.role || !p.sponsor) bad.push("과제 빈칸: " + p.title);
             }
-            for (const p of J) if (!["SCIE", "Scopus", "KCI"].includes(p.index) || !p.authors || !p.title || !p.venue || !Number.isInteger(p.year) || !thrusts.includes(p.thrust)) bad.push("논문 칸: " + p.title);
+            for (const p of J) if (!["SCIE", "ESCI", "Scopus", "KCI"].includes(p.index) || !p.authors || !p.title || !p.venue || !Number.isInteger(p.year) || !thrusts.includes(p.thrust)) bad.push("논문 칸: " + p.title);
             for (const n of N) if (!["Faculty Award", "Student Award", "Event"].includes(n.type) || !(n.text || n.title)) bad.push("소식 칸: " + (n.text || n.title));
             for (const p of J) if ((p.doi && !/^10[.]/.test(p.doi)) || (p.featured && !p.doi && !p.url)) bad.push("doi는 10.으로 시작, 대표 논문에는 doi나 url 필수: " + p.title);
             for (const k of ["patents", "transfers", "books", "conference_international", "conference_domestic"]) {
