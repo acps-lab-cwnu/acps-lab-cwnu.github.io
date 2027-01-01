@@ -14,7 +14,7 @@ window.PROJECTS = [
     "role": "참여연구원",
     "start": "2025.06",
     "end": "2027.12",
-    "task": "자료 조사 및 기술 자문",
+    "task": "표적강도 계측 및 수치해석",
     "sponsor": "한화오션",
     "thrust": "acoustics"
   },
